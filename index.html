@@ -352,9 +352,44 @@
       body:not(.printing-acordo) .sig-line { width: 230px; font-size: .72rem; padding-top: 3px; }
       body:not(.printing-acordo) .footer-brand { padding: 3px; font-size: .68rem; }
     }
+  
+    /* Muller Software - tela de ativacao */
+    #mullerLicenseOverlay { position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg,#020617 0%,#0f172a 65%,#1e3a8a 100%); display:flex; align-items:center; justify-content:center; padding:18px; }
+    #mullerLicenseOverlay .lic-card { background:#fff; border-radius:16px; max-width:420px; width:100%; padding:28px 26px; box-shadow:0 20px 50px rgba(0,0,0,.45); text-align:center; }
+    #mullerLicenseOverlay h2 { margin:0 0 4px; color:#0f172a; font-size:1.3rem; }
+    #mullerLicenseOverlay .lic-sub { color:#0284c7; font-weight:700; margin:0 0 14px; font-size:.92rem; }
+    #mullerLicenseOverlay .lic-txt { color:#475569; font-size:.95rem; margin:0 0 18px; line-height:1.45; }
+    #mullerLicenseOverlay label { display:block; text-align:left; font-weight:700; color:#0f172a; font-size:.88rem; margin:12px 0 5px; }
+    #mullerLicenseOverlay input { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:9px; font-size:1rem; }
+    #mullerLicenseOverlay .lic-btn { width:100%; margin-top:18px; background:#0284c7; color:#fff; border:none; border-radius:9px; padding:13px; font-size:1rem; font-weight:800; cursor:pointer; }
+    #mullerLicenseOverlay .lic-btn:hover { background:#0369a1; }
+    #mullerLicenseOverlay .lic-err { display:none; background:#fef2f2; border:1px solid #ef4444; color:#b91c1c; border-radius:9px; padding:10px; margin-top:14px; font-size:.9rem; }
+    #mullerLicenseOverlay .lic-help { margin-top:16px; font-size:.9rem; color:#475569; }
+    #mullerLicenseOverlay .lic-help a { color:#16a34a; font-weight:800; text-decoration:none; }
+    #mullerLicenseBar { display:none; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; border-radius:10px; padding:9px 14px; margin-bottom:14px; font-size:.88rem; font-weight:600; }
+    #mullerLicenseBar button { float:right; background:none; border:none; color:#065f46; font-weight:800; cursor:pointer; text-decoration:underline; }
+    @media print { #mullerLicenseBar { display:none !important; } }
   </style>
 </head>
 <body>
+
+<div id="mullerLicenseOverlay">
+  <div class="lic-card">
+    <h2>Gerador Inteligente de Escala 5&times;2</h2>
+    <p class="lic-sub">Muller Software</p>
+    <p class="lic-txt">Este programa é licenciado por empresa. Informe o <b>CNPJ</b> da sua empresa e a <b>chave de ativação</b> recebida da Muller Software para liberar o uso.</p>
+    <label for="licCnpj">CNPJ da empresa</label>
+    <input id="licCnpj" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off" />
+    <label for="licKey">Chave de ativação</label>
+    <input id="licKey" placeholder="MULLER-AAAAMMDD-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;" />
+    <button class="lic-btn" id="licActivate">Ativar e entrar</button>
+    <div class="lic-err" id="licError"></div>
+    <p class="lic-help">Ainda não tem chave ou a sua venceu?<br/>
+      <a href="https://wa.me/5521980503702?text=Ol%C3%A1!%20Quero%20ativar%20o%20programa%20Escala%205x2%20da%20Muller%20Software.%20Meu%20CNPJ%20%C3%A9%3A%20" target="_blank" rel="noopener">Pedir ativação pelo WhatsApp</a>
+    </p>
+  </div>
+</div>
+<div id="mullerLicenseBar"></div>
 <div class="container">
 
   <div class="print-only-header">
@@ -1186,7 +1221,135 @@
     const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + escH(nomeBase) + '</title>' +
       '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
       '<style>@page WordSection1{' + pag + (o.rodape ? ';mso-footer:f1' : '') + '}div.WordSection1{page:WordSection1}' + o.css + '</style></head>' +
-      '<body><div class="WordSection1">' + corpo.replace(WORD_EMOJI, '') + '</div>' + rodape + '</body></html>';
+      '<body><div class="WordSection1">' + corpo.replace(WORD_EMOJI, '') + '</div>' + rodape + '
+<script>
+(function () {
+
+    var MULLER_SECRET = '9d84bad781b898fcd1519db105980f1f43680ea93c27f14f';
+    function mullerHash(str, seed) {
+      var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+      for (var i = 0; i < str.length; i++) {
+        var ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+    }
+    function mullerKeyCode(cnpj, expiry) {
+      var charset = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      var base = MULLER_SECRET + '|' + cnpj + '|' + expiry;
+      var out = '';
+      for (var i = 0; i < 12; i++) {
+        var h = mullerHash(base, i * 7919 + 13);
+        out += charset[Math.floor(h % charset.length)];
+      }
+      return out;
+    }
+    function mullerMakeKey(cnpj, expiry) {
+      var code = mullerKeyCode(cnpj, expiry);
+      return 'MULLER-' + expiry + '-' + code.slice(0,4) + '-' + code.slice(4,8) + '-' + code.slice(8,12);
+    }
+    function mullerParseKey(key) {
+      var k = String(key || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      var m = k.match(/^MULLER(\d{8})([A-Z0-9]{12})$/);
+      if (!m) return null;
+      return { expiry: m[1], code: m[2] };
+    }
+    function mullerValidCnpj(cnpj) {
+      var c = String(cnpj || '').replace(/\D/g, '');
+      if (c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
+      function dig(pos) {
+        var soma = 0, peso = pos - 7;
+        for (var i = 0; i < pos; i++) {
+          soma += parseInt(c[i], 10) * peso--;
+          if (peso < 2) peso = 9;
+        }
+        var resto = soma % 11;
+        return resto < 2 ? 0 : 11 - resto;
+      }
+      return dig(12) === parseInt(c[12], 10) && dig(13) === parseInt(c[13], 10);
+    }
+    function mullerFmtCnpj(c) {
+      c = String(c || '').replace(/\D/g, '');
+      if (c.length !== 14) return c;
+      return c.slice(0,2)+'.'+c.slice(2,5)+'.'+c.slice(5,8)+'/'+c.slice(8,12)+'-'+c.slice(12);
+    }
+    function mullerFmtDate(yyyymmdd) {
+      return yyyymmdd.slice(6,8) + '/' + yyyymmdd.slice(4,6) + '/' + yyyymmdd.slice(0,4);
+    }
+    function mullerToday() {
+      var d = new Date();
+      return '' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    }
+    function mullerCheckLicense(cnpj, key) {
+      var c = String(cnpj || '').replace(/\D/g, '');
+      if (!mullerValidCnpj(c)) return { ok:false, msg:'Confira o CNPJ digitado. Ele não parece válido.' };
+      var p = mullerParseKey(key);
+      if (!p) return { ok:false, msg:'A chave está incompleta ou em formato errado. Confira e tente de novo.' };
+      if (mullerKeyCode(c, p.expiry) !== p.code) return { ok:false, msg:'Esta chave não pertence a este CNPJ. Confira os dois e tente de novo.' };
+      if (p.expiry < mullerToday()) return { ok:false, msg:'Esta chave venceu em ' + mullerFmtDate(p.expiry) + '. Fale com a Muller Software para renovar.' };
+      return { ok:true, cnpj:c, expiry:p.expiry };
+    }
+
+    var LS_KEY = 'muller_licenca_escala5x2';
+    var overlay = document.getElementById('mullerLicenseOverlay');
+    var bar = document.getElementById('mullerLicenseBar');
+    function showBar(lic) {
+      bar.innerHTML = 'Licenciado para o CNPJ ' + mullerFmtCnpj(lic.cnpj) + ' &middot; válido até ' + mullerFmtDate(lic.expiry) +
+        ' <button id="licChange">Trocar chave</button>';
+      bar.style.display = 'block';
+      var container = document.querySelector('.container');
+      if (container && bar.parentNode !== container) container.insertBefore(bar, container.firstChild);
+      document.getElementById('licChange').addEventListener('click', function () {
+        if (confirm('Remover a ativação deste aparelho? Será preciso digitar CNPJ e chave de novo.')) {
+          localStorage.removeItem(LS_KEY);
+          location.reload();
+        }
+      });
+    }
+    function unlock(lic) {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+      showBar(lic);
+    }
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) {}
+    if (saved && saved.cnpj && saved.key) {
+      var res = mullerCheckLicense(saved.cnpj, saved.key);
+      if (res.ok) { unlock(res); return; }
+    }
+    document.body.style.overflow = 'hidden';
+    var cnpjInput = document.getElementById('licCnpj');
+    var keyInput = document.getElementById('licKey');
+    var errBox = document.getElementById('licError');
+    if (saved && saved.cnpj) cnpjInput.value = mullerFmtCnpj(saved.cnpj);
+    cnpjInput.addEventListener('input', function () {
+      var v = cnpjInput.value.replace(/\D/g, '').slice(0, 14);
+      var out = v;
+      if (v.length > 12) out = v.slice(0,2)+'.'+v.slice(2,5)+'.'+v.slice(5,8)+'/'+v.slice(8,12)+'-'+v.slice(12);
+      else if (v.length > 8) out = v.slice(0,2)+'.'+v.slice(2,5)+'.'+v.slice(5,8)+'/'+v.slice(8);
+      else if (v.length > 5) out = v.slice(0,2)+'.'+v.slice(2,5)+'.'+v.slice(5);
+      else if (v.length > 2) out = v.slice(0,2)+'.'+v.slice(2);
+      cnpjInput.value = out;
+    });
+    function tryActivate() {
+      var res = mullerCheckLicense(cnpjInput.value, keyInput.value);
+      if (!res.ok) {
+        errBox.textContent = res.msg;
+        errBox.style.display = 'block';
+        return;
+      }
+      localStorage.setItem(LS_KEY, JSON.stringify({ cnpj: res.cnpj, key: keyInput.value.trim().toUpperCase() }));
+      unlock(res);
+    }
+    document.getElementById('licActivate').addEventListener('click', tryActivate);
+    keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryActivate(); });
+    cnpjInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') keyInput.focus(); });
+})();
+</script>
+</body></html>';
     const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/.{1,76}/g, '$&\r\n');
     const B = '----=_NextPart_muller_' + Date.now();
     let mht = 'MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="' + B + '"; type="text/html"\r\n\r\n';
