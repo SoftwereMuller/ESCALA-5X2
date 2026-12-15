@@ -377,9 +377,9 @@
   <div class="lic-card">
     <h2>Gerador Inteligente de Escala 5&times;2</h2>
     <p class="lic-sub">Muller Software</p>
-    <p class="lic-txt">Este programa é licenciado por empresa. Informe o <b>CNPJ</b> da sua empresa e a <b>chave de ativação</b> recebida da Muller Software para liberar o uso.</p>
-    <label for="licCnpj">CNPJ da empresa</label>
-    <input id="licCnpj" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off" />
+    <p class="lic-txt">Este programa é licenciado por empresa. Informe o <b>CNPJ ou CPF</b> cadastrado e a <b>chave de ativação</b> recebida da Muller Software para liberar o uso.</p>
+    <label for="licCnpj">CNPJ ou CPF</label>
+    <input id="licCnpj" inputmode="numeric" placeholder="CNPJ ou CPF" autocomplete="off" />
     <label for="licKey">Chave de ativação</label>
     <input id="licKey" placeholder="MULLER-AAAAMMDD-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;" />
     <button class="lic-btn" id="licActivate">Ativar e entrar</button>
@@ -1876,6 +1876,26 @@ ${cl.join('\n')}
       }
       return dig(12) === parseInt(c[12], 10) && dig(13) === parseInt(c[13], 10);
     }
+    function mullerValidCpf(cpf) {
+      var c = String(cpf || '').replace(/\D/g, '');
+      if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+      function dig(pos) {
+        var soma = 0;
+        for (var i = 0; i < pos; i++) soma += parseInt(c[i], 10) * (pos + 1 - i);
+        var resto = (soma * 10) % 11;
+        return resto === 10 ? 0 : resto;
+      }
+      return dig(9) === parseInt(c[9], 10) && dig(10) === parseInt(c[10], 10);
+    }
+    function mullerValidDoc(doc) {
+      var c = String(doc || '').replace(/\D/g, '');
+      return c.length === 14 ? mullerValidCnpj(c) : (c.length === 11 ? mullerValidCpf(c) : false);
+    }
+    function mullerFmtDoc(c) {
+      c = String(c || '').replace(/\D/g, '');
+      if (c.length === 11) return c.slice(0,3)+'.'+c.slice(3,6)+'.'+c.slice(6,9)+'-'+c.slice(9);
+      return mullerFmtCnpj(c);
+    }
     function mullerFmtCnpj(c) {
       c = String(c || '').replace(/\D/g, '');
       if (c.length !== 14) return c;
@@ -1890,10 +1910,10 @@ ${cl.join('\n')}
     }
     function mullerCheckLicense(cnpj, key) {
       var c = String(cnpj || '').replace(/\D/g, '');
-      if (!mullerValidCnpj(c)) return { ok:false, msg:'Confira o CNPJ digitado. Ele não parece válido.' };
+      if (!mullerValidDoc(c)) return { ok:false, msg:'Confira o CNPJ ou CPF digitado. Ele não parece válido.' };
       var p = mullerParseKey(key);
       if (!p) return { ok:false, msg:'A chave está incompleta ou em formato errado. Confira e tente de novo.' };
-      if (mullerKeyCode(c, p.expiry) !== p.code) return { ok:false, msg:'Esta chave não pertence a este CNPJ. Confira os dois e tente de novo.' };
+      if (mullerKeyCode(c, p.expiry) !== p.code) return { ok:false, msg:'Esta chave não pertence a este CNPJ/CPF. Confira os dois e tente de novo.' };
       if (p.expiry < mullerToday()) return { ok:false, msg:'Esta chave venceu em ' + mullerFmtDate(p.expiry) + '. Fale com a Muller Software para renovar.' };
       return { ok:true, cnpj:c, expiry:p.expiry };
     }
@@ -1902,7 +1922,7 @@ ${cl.join('\n')}
     var overlay = document.getElementById('mullerLicenseOverlay');
     var bar = document.getElementById('mullerLicenseBar');
     function showBar(lic) {
-      bar.innerHTML = 'Licenciado para o CNPJ ' + mullerFmtCnpj(lic.cnpj) + ' &middot; válido até ' + mullerFmtDate(lic.expiry) +
+      bar.innerHTML = 'Licenciado para ' + (lic.cnpj.length===11?'CPF ':'CNPJ ') + mullerFmtDoc(lic.cnpj) + ' &middot; válido até ' + mullerFmtDate(lic.expiry) +
         ' <button id="licChange">Trocar chave</button>';
       bar.style.display = 'block';
       var container = document.querySelector('.container');
@@ -1929,9 +1949,9 @@ ${cl.join('\n')}
     var cnpjInput = document.getElementById('licCnpj');
     var keyInput = document.getElementById('licKey');
     var errBox = document.getElementById('licError');
-    if (saved && saved.cnpj) cnpjInput.value = mullerFmtCnpj(saved.cnpj);
+    if (saved && saved.cnpj) cnpjInput.value = mullerFmtDoc(saved.cnpj);
     cnpjInput.addEventListener('input', function () {
-      var v = cnpjInput.value.replace(/\D/g, '').slice(0, 14);
+      var v = cnpjInput.value.replace(/\D/g, '').slice(0, 14); if (v.length <= 11 && document.activeElement === cnpjInput && v.length > 0 && cnpjInput.dataset.doc !== 'cnpj') { /* CPF mask applied below when 11 digits complete */ }
       var out = v;
       if (v.length > 12) out = v.slice(0,2)+'.'+v.slice(2,5)+'.'+v.slice(5,8)+'/'+v.slice(8,12)+'-'+v.slice(12);
       else if (v.length > 8) out = v.slice(0,2)+'.'+v.slice(2,5)+'.'+v.slice(5,8)+'/'+v.slice(8);
