@@ -228,7 +228,7 @@
     .print-only-header, .print-signatures { display: none; }
 
     @media print {
-      @page { size: A4 landscape; margin: 10mm; }
+      @page { size: A4 landscape; margin: 7mm 8mm 11mm; }
       body { background: #fff; padding: 0; }
       .no-print { display: none !important; }
       .print-only-header {
@@ -269,6 +269,89 @@
         border-top: 1px solid #94a3b8;
       }
     }
+
+    .shift-cell.cell-work{cursor:pointer}
+    .shift-cell .edit-mark{font-size:.68rem;color:#7c3aed;font-weight:700;display:block}
+    .btn-comp{background:#7c3aed;color:#fff;font-size:.74rem;padding:5px 9px;margin-top:6px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn-comp:hover{background:#6d28d9}
+    .comp-hint{font-size:.72rem;color:#6d28d9;margin-top:3px}
+    .modal.wide{max-width:980px;max-height:94vh;overflow:auto}
+    .acordo-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .acordo-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px}
+    .acordo-form h4{grid-column:1/-1;margin:4px 0 0;color:#1e3a8a;font-size:.9rem}
+    .acordo-form .field{min-width:0}
+    .acordo-doc{background:#fff;border:1px solid #94a3b8;border-radius:6px;padding:28px 34px;font-family:'Times New Roman',Georgia,serif;font-size:12.5pt;line-height:1.5;color:#000;outline:none;page:acordo}
+    .acordo-doc:focus{box-shadow:0 0 0 2px #93c5fd}
+    .acordo-doc h2{text-align:center;font-size:14pt;margin:0 0 14px;text-transform:uppercase}
+    .acordo-doc p{margin:0 0 9px;text-align:justify}
+    .acordo-doc table{width:100%;min-width:0;border-collapse:collapse;margin:8px 0 12px;font-size:11pt}
+    .acordo-doc th,.acordo-doc td{border:1px solid #000;padding:4px 6px;text-align:center;background:#fff;color:#000;font-weight:400}
+    .acordo-doc th{font-weight:700;background:#e5e7eb}
+    .acordo-doc .assin{display:flex;gap:30px;justify-content:space-around;margin-top:46px;flex-wrap:wrap}
+    .acordo-doc .assin div{width:42%;min-width:220px;border-top:1px solid #000;text-align:center;padding-top:4px;font-size:11pt}
+    .aviso-legal{background:#fffbeb;border:1px solid #f59e0b;color:#78350f;border-radius:8px;padding:9px 12px;font-size:.8rem;margin-bottom:10px}
+    @page acordo { size: A4 portrait; margin: 18mm; }
+    @media print {
+      body.printing-acordo .container{display:none!important}
+      body.printing-acordo #acordoModal{display:block!important;position:static;background:#fff;padding:0}
+      body.printing-acordo #acordoModal .modal{box-shadow:none;max-width:none;max-height:none;overflow:visible;padding:0;border-radius:0}
+      body.printing-acordo .acordo-bar,body.printing-acordo .acordo-form,body.printing-acordo .aviso-legal{display:none!important}
+      body.printing-acordo .acordo-doc{border:0;padding:0;box-shadow:none}
+      body.printing-acordo .acordo-doc th{background:#e5e7eb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+
+    .tag-comp{display:block;font-size:.66rem;font-weight:700;color:#92400e;margin-top:3px}
+    .badge-we{display:inline-block;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:6px;margin-top:4px}
+    .dias-check{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+    .dias-check label{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 2px;font-size:.78rem;cursor:pointer}
+    .dias-check input:checked + span{font-weight:800;color:#92400e}
+    .btn-fixa{background:#0ea5e9;color:#fff;font-size:.72rem;padding:4px 8px;border-radius:8px;border:0;cursor:pointer;font-weight:700;margin-top:6px}
+
+    .tabs-cad{display:flex;gap:6px;margin-bottom:12px}
+    .tabs-cad button{flex:1;padding:10px;border:1px solid #cbd5e1;background:#f1f5f9;border-radius:8px;font-weight:700;cursor:pointer}
+    .tabs-cad button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .cad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+    .cad-grid .field{min-width:0}
+    .cad-grid .full{grid-column:1/-1}
+    .cad-list{width:100%;min-width:0;border-collapse:collapse;font-size:.85rem;margin-bottom:12px}
+    .cad-list th{background:#0f172a;color:#fff;padding:7px}
+    .cad-list td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;background:#fff;color:#0f172a}
+    .cad-list tr.ativa td{background:#eff6ff}
+    .cad-msg{font-size:.82rem;margin-top:6px}
+    .mini{padding:4px 8px;font-size:.74rem;border-radius:6px;border:0;cursor:pointer;font-weight:700;margin-right:3px}
+
+    /* ===== Impressão compacta: escala do mês (5 semanas) de um funcionário cabe em 1 página A4 paisagem ===== */
+    @media print {
+      body:not(.printing-acordo) .print-only-header { padding-bottom: 5px; margin-bottom: 6px; border-bottom-width: 1.5px; }
+      body:not(.printing-acordo) .print-logo-box { padding: 3px 8px; border-radius: 6px; }
+      body:not(.printing-acordo) .print-logo-box img { height: 34px; }
+      body:not(.printing-acordo) #printTitleText { font-size: 1.05rem !important; }
+      body:not(.printing-acordo) #printPeriodText { font-size: .78rem !important; margin-top: 1px !important; }
+      body:not(.printing-acordo) .print-only-header > div:last-child { font-size: .72rem !important; line-height: 1.3; }
+      body:not(.printing-acordo) .week-block { margin-bottom: 5px; border-radius: 6px; }
+      body:not(.printing-acordo) .week-header { padding: 3px 10px; gap: 4px; }
+      body:not(.printing-acordo) .week-header h3 { font-size: .8rem; }
+      body:not(.printing-acordo) .table-wrap { overflow: visible; }
+      body:not(.printing-acordo) table { min-width: 0; }
+      body:not(.printing-acordo) th, body:not(.printing-acordo) td { padding: 2px 4px; }
+      body:not(.printing-acordo) th { font-size: .7rem; }
+      body:not(.printing-acordo) th small { font-size: .62rem; }
+      body:not(.printing-acordo) td.emp-col { min-width: 0; width: 28%; padding: 3px 8px; }
+      body:not(.printing-acordo) .emp-name { font-size: .8rem; }
+      body:not(.printing-acordo) .emp-meta { font-size: .66rem; margin-top: 1px; }
+      body:not(.printing-acordo) .badge-we, body:not(.printing-acordo) .badge-alert { font-size: .62rem; padding: 1px 5px; margin-top: 2px; }
+      body:not(.printing-acordo) .tag-comp { font-size: .58rem; margin-top: 1px; }
+      body:not(.printing-acordo) .shift-cell { min-width: 0; }
+      body:not(.printing-acordo) .cell-work .hours-tag { font-size: .78rem; }
+      body:not(.printing-acordo) .cell-work .net-tag { font-size: .64rem; }
+      body:not(.printing-acordo) .shift-cell .edit-mark { font-size: .58rem; }
+      body:not(.printing-acordo) .cell-folga { font-size: .74rem; }
+      body:not(.printing-acordo) .cell-folga span { padding: 1px 8px; }
+      body:not(.printing-acordo) .total-col { min-width: 0; font-size: .82rem; }
+      body:not(.printing-acordo) .print-signatures { margin-top: 14px; margin-bottom: 4px; }
+      body:not(.printing-acordo) .sig-line { width: 230px; font-size: .72rem; padding-top: 3px; }
+      body:not(.printing-acordo) .footer-brand { padding: 3px; font-size: .68rem; }
+    }
   </style>
 </head>
 <body>
@@ -306,12 +389,14 @@
         🖼️ Trocar Logo
         <input type="file" id="logoUpload" accept="image/*" style="display:none;" />
       </label>
+      <button class="btn btn-light" onclick="abrirCadastros('empresas')">🗂️ Cadastros</button>
       <button class="btn btn-light" onclick="exportBackup()">💾 Salvar Dados</button>
       <label class="btn btn-light" style="cursor:pointer;">
         📂 Carregar
         <input type="file" id="importBackup" accept=".json" style="display:none;" />
       </label>
-      <button class="btn btn-neon" onclick="window.print()">🖨️ Imprimir Escala</button>
+      <button class="btn btn-neon" onclick="window.print()" title="Abre a impressão — escolha 'Salvar como PDF'">📄 Escala em PDF</button>
+      <button class="btn btn-outline" onclick="exportarEscalaWord()" title="Baixa a escala em arquivo do Word (.doc)">📝 Escala em Word</button>
     </div>
   </header>
 
@@ -333,6 +418,7 @@
             <option value="1">1 Semana</option>
             <option value="2">2 Semanas</option>
             <option value="4">4 Semanas</option>
+            <option value="5">5 Semanas (mês completo)</option>
           </select>
         </div>
       </div>
@@ -356,11 +442,23 @@
         </div>
       </div>
 
+      <div class="form-row">
+        <div class="field" style="flex:2"><label>Empresa (do cadastro)</label>
+          <select id="empresaAtiva" onchange="setEmpresaAtiva(this.value)"></select></div>
+        <div class="field" style="justify-content:flex-end"><button class="btn btn-light" onclick="abrirCadastros('empresas')">+ Cadastrar / editar empresas</button></div>
+      </div>
       <div class="info-pill" id="periodBanner"></div>
     </section>
 
     <section class="card">
       <h2 class="card-title">2. Adicionar Funcionário</h2>
+      <div class="form-row" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px">
+        <div class="field" style="flex:2"><label>Funcionário já cadastrado</label><select id="selCadFunc"></select></div>
+        <div class="field" style="justify-content:flex-end;flex-direction:row;gap:6px">
+          <button class="btn btn-primary" onclick="incluirDoCadastro()">Incluir na escala</button>
+          <button class="btn btn-light" onclick="incluirTodosDaEmpresa()" title="Inclui todos os funcionários cadastrados da empresa selecionada">Incluir todos da empresa</button>
+        </div>
+      </div>
       <div class="form-row">
         <div class="field" style="flex:2;">
           <label>Nome do Funcionário</label>
@@ -403,7 +501,7 @@
   </div>
 
   <div id="divergenceAlert" class="alert-box">
-    <strong>⚠️ ALERTA DE CARGA HORÁRIA DIVERGENTE DO PADRÃO (<span id="alertStdLabel">08:24</span>/dia):</strong>
+    <strong>⚠️ ALERTAS DA ESCALA (carga padrão <span id="alertStdLabel">08:24</span>/dia):</strong>
     <ul id="divergenceList"></ul>
   </div>
 
@@ -451,6 +549,181 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="cadModal">
+  <div class="modal wide">
+    <div class="acordo-bar"><h3 style="margin:0">🗂️ Cadastros</h3><button class="btn btn-light" onclick="fecharCadastros()">Fechar</button></div>
+    <div class="tabs-cad"><button id="tabEmp" onclick="trocarAba('empresas')">🏢 Empresas</button><button id="tabFun" onclick="trocarAba('funcionarios')">👤 Funcionários</button></div>
+
+    <div id="abaEmpresas">
+      <table class="cad-list"><thead><tr><th>Razão social</th><th>CNPJ</th><th>Cidade/UF</th><th style="width:210px">Ações</th></tr></thead><tbody id="listaEmpresas"></tbody></table>
+      <div class="acordo-form" style="display:block">
+        <h4 style="margin:0 0 8px" id="tituloFormEmp">Nova empresa</h4>
+        <input type="hidden" id="ce_id" />
+        <div class="cad-grid">
+          <div class="field"><label>CNPJ</label>
+            <div style="display:flex;gap:6px"><input id="ce_cnpj" placeholder="00.000.000/0000-00" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter')buscarCnpj()" />
+            <button class="btn btn-primary" id="btnBuscaCnpj" onclick="buscarCnpj()">🔍 Buscar</button></div></div>
+          <div class="field" style="grid-column:span 2"><label>Razão social</label><input id="ce_razao" /></div>
+          <div class="field"><label>Nome fantasia</label><input id="ce_fantasia" /></div>
+          <div class="field" style="grid-column:span 2"><label>Logradouro</label><input id="ce_logr" /></div>
+          <div class="field"><label>Número</label><input id="ce_num" /></div>
+          <div class="field"><label>Complemento</label><input id="ce_compl" /></div>
+          <div class="field"><label>Bairro</label><input id="ce_bairro" /></div>
+          <div class="field"><label>Cidade</label><input id="ce_cidade" /></div>
+          <div class="field"><label>UF</label><input id="ce_uf" maxlength="2" /></div>
+          <div class="field"><label>CEP</label><input id="ce_cep" /></div>
+          <div class="field"><label>Telefone</label><input id="ce_tel" /></div>
+          <div class="field"><label>E-mail</label><input id="ce_email" /></div>
+          <div class="field"><label>Representante legal</label><input id="ce_rep" /></div>
+          <div class="field"><label>Cargo do representante</label><input id="ce_repcargo" /></div>
+          <div class="field"><label>CPF do representante</label><input id="ce_repcpf" /></div>
+        </div>
+        <div class="cad-msg" id="ce_msg"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="salvarEmpresa()">💾 Salvar empresa</button><button class="btn btn-light" onclick="novaEmpresa()">Limpar / nova</button></div>
+      </div>
+    </div>
+
+    <div id="abaFuncionarios" style="display:none">
+      <div class="form-row" style="margin-bottom:8px"><div class="field" style="max-width:340px"><label>Ver funcionários da empresa</label><select id="cf_filtro" onchange="renderCadFunc()"></select></div></div>
+      <table class="cad-list"><thead><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Horário</th><th style="width:230px">Ações</th></tr></thead><tbody id="listaFunc"></tbody></table>
+      <div class="acordo-form" style="display:block">
+        <h4 style="margin:0 0 8px" id="tituloFormFun">Novo funcionário</h4>
+        <div id="cf_hdia" style="display:none;margin-bottom:8px;background:#e0f2fe;border:1px solid #7dd3fc;color:#075985;border-radius:8px;padding:8px 10px;font-size:.84rem"></div>
+        <input type="hidden" id="cf_id" />
+        <div class="cad-grid">
+          <div class="field"><label>Empresa</label><select id="cf_emp"></select></div>
+          <div class="field" style="grid-column:span 2"><label>Nome completo</label><input id="cf_nome" /></div>
+          <div class="field"><label>CPF</label><input id="cf_cpf" /></div>
+          <div class="field"><label>RG</label><input id="cf_rg" /></div>
+          <div class="field"><label>CTPS nº / série / UF</label><input id="cf_ctps" /></div>
+          <div class="field"><label>Cargo / função</label><input id="cf_cargo" /></div>
+          <div class="field" style="grid-column:span 2"><label>Endereço completo</label><input id="cf_end" /></div>
+          <div class="field"><label>Entrada</label><input type="time" id="cf_start" value="08:00" /></div>
+          <div class="field"><label>Intervalo (min)</label><input type="number" id="cf_break" value="60" /></div>
+          <div class="field"><label>Saída</label><input type="time" id="cf_fim" value="17:24" /></div>
+          <div class="field"><label>Folgas padrão</label><select id="cf_folgas"></select></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="salvarFunc()">💾 Salvar funcionário</button><button class="btn btn-light" onclick="novoFunc()">Limpar / novo</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="folgaModal">
+  <div class="modal">
+    <h3>🔁 Folgas fixas ou alternadas</h3>
+    <div id="folgaInfo" style="font-size:.85rem;color:#475569;margin-bottom:8px"></div>
+    <input type="hidden" id="folgaEmpId" />
+    <div class="form-row"><div class="field"><label>Modo</label>
+      <select id="folgaModo" onchange="updFolgaModo()"><option value="fixa">Fixa — mesma folga em todas as semanas</option><option value="alt">Alternada — semana A e semana B diferentes</option></select></div></div>
+    <div style="font-size:.85rem"><b id="lblA">Folgas (2 dias)</b> — quem trabalha no sábado e/ou domingo fica com a folga em outros dias da semana.</div>
+    <div class="dias-check" id="folgaDias"></div>
+    <div id="boxB" style="display:none">
+      <div style="font-size:.85rem"><b>Semana B</b> (semanas 2, 4, 6…) — 2 dias de folga</div>
+      <div class="dias-check" id="folgaDiasB"></div>
+    </div>
+    <div class="form-row" id="boxEscopo">
+      <div class="field"><label>Aplicar em</label><select id="folgaEscopo"><option value="todas">Todas as semanas do período</option></select></div>
+    </div>
+    <div class="info-pill" id="folgaResumo"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-light" onclick="closeFolgaModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFolga()">Salvar folgas</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="trocaModal">
+  <div class="modal">
+    <h3>🔄 Trabalhar neste dia e mudar a folga</h3>
+    <div id="trocaInfo" style="font-size:.9rem;color:#334155;margin-bottom:10px"></div>
+    <input type="hidden" id="trocaEmpId" /><input type="hidden" id="trocaW" /><input type="hidden" id="trocaD" />
+    <div class="form-row">
+      <div class="field"><label>A folga passa para</label><select id="trocaNova"></select></div>
+      <div class="field"><label>Valer para</label>
+        <select id="trocaEscopo"><option value="uma">Somente esta semana</option><option value="todas">Todas as semanas (fixa)</option><option value="alt">Semanas alternadas (esta, +2, +4…)</option></select></div>
+    </div>
+    <div class="info-pill">O funcionário continua com <b>2 dias de folga</b> na semana: o dia escolhido troca de lugar com este.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-light" onclick="document.getElementById('trocaModal').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveTroca()">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dayModal">
+  <div class="modal">
+    <h3>🕒 Horário do dia</h3>
+    <div id="dayModalInfo" style="font-size:.85rem;color:#475569;margin-bottom:10px"></div>
+    <input type="hidden" id="dayEmpId" /><input type="hidden" id="dayWeek" /><input type="hidden" id="dayIdx" />
+    <div class="form-row">
+      <div class="field"><label>Entrada</label><input type="time" id="dayStart" oninput="updDayNet()" /></div>
+      <div class="field"><label>Intervalo (min)</label><input type="number" id="dayBreak" min="0" max="240" oninput="updDayNet()" /></div>
+      <div class="field"><label>Saída</label><input type="time" id="dayEnd" oninput="updDayNet()" /></div>
+    </div>
+    <div class="info-pill" id="dayNetInfo" style="margin-top:10px"></div>
+    <div style="margin-top:12px;border:1px solid #c4b5fd;background:#faf5ff;border-radius:10px;padding:10px 12px;font-size:.88rem">
+      <b>Esse horário vale para:</b>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="radio" name="dayEscopo" value="dia" checked /> <span>Somente <b id="lblDia">este dia</b> (apenas esta data)</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="radio" name="dayEscopo" value="sempre" /> <span><b id="lblSempre">Todos os dias</b>, sempre — fica registrado no cadastro do empregado e no quadro da escala</span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><input type="radio" name="dayEscopo" value="semana" /> <span>Todos os dias de trabalho desta semana</span></label>
+      <div id="dayRegraAtual" style="margin-top:6px;color:#6d28d9;font-size:.8rem"></div>
+      <div id="dayAvisoCad" style="margin-top:4px;color:#92400e;font-size:.78rem"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-light" onclick="resetDay()">Voltar ao horário do funcionário</button>
+      <button class="btn btn-light" id="btnRemRegra" style="display:none" onclick="removerRegraDia()">Remover regra de todos os dias</button>
+      <button class="btn btn-light" onclick="closeDayModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveDay()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="acordoModal">
+  <div class="modal wide">
+    <div class="acordo-bar">
+      <h3 style="margin:0">📝 Acordo de compensação de horas</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-light" onclick="gerarAcordo()">🔄 Atualizar texto com os dados</button>
+        <button class="btn btn-neon" onclick="imprimirAcordo()" title="Abre a impressão — escolha 'Salvar como PDF'">📄 Salvar em PDF</button>
+        <button class="btn btn-primary" onclick="exportarAcordoWord()" title="Baixa o acordo em arquivo do Word (.doc), editável">📝 Baixar em Word</button>
+        <button class="btn btn-light" onclick="fecharAcordo()">Fechar</button>
+      </div>
+    </div>
+    <div class="aviso-legal">⚠️ Modelo gerado automaticamente a partir da escala. Todo o texto abaixo é editável (clique e digite). Antes de assinar, confira com o jurídico/contador. Pontos de atenção: (1) a convenção ou o acordo coletivo da categoria pode proibir ou disciplinar a compensação e prevalece sobre o acordo individual; (2) o acordo individual escrito vale para compensação no mesmo mês (art. 59, § 6º) e para banco de horas de até 6 meses (§ 5º) — prazos maiores exigem norma coletiva; (3) respeitar 10 h/dia e 44 h/semana; (4) horas extras habituais podem descaracterizar o acordo (Súmula 85 do TST); (5) atividade insalubre exige licença prévia (art. 60). Este modelo não substitui orientação jurídica.</div>
+    <div class="acordo-form">
+      <h4>Empresa</h4>
+      <div class="field"><label>Empresa cadastrada</label><select id="ac_emp_sel" onchange="trocarEmpresaAcordo(this.value)"></select></div>
+      <div class="field"><label>Razão social</label><input id="ac_emp_nome" /></div>
+      <div class="field"><label>CNPJ</label><input id="ac_emp_cnpj" /></div>
+      <div class="field" style="grid-column:span 2"><label>Endereço completo (rua, nº, bairro)</label><input id="ac_emp_end" /></div>
+      <div class="field"><label>Cidade / UF</label><input id="ac_emp_cidade" /></div>
+      <div class="field"><label>CEP</label><input id="ac_emp_cep" /></div>
+      <div class="field"><label>Representante legal</label><input id="ac_emp_rep" /></div>
+      <div class="field"><label>Cargo do representante</label><input id="ac_emp_repcargo" /></div>
+      <div class="field"><label>CPF do representante</label><input id="ac_emp_repcpf" /></div>
+      <h4>Empregado (fica salvo no cadastro do funcionário)</h4>
+      <div class="field"><label>Nome completo</label><input id="ac_fun_nome" /></div>
+      <div class="field"><label>CPF</label><input id="ac_fun_cpf" /></div>
+      <div class="field"><label>RG</label><input id="ac_fun_rg" /></div>
+      <div class="field"><label>CTPS nº / série / UF</label><input id="ac_fun_ctps" /></div>
+      <div class="field"><label>Cargo / função</label><input id="ac_fun_cargo" /></div>
+      <div class="field" style="grid-column:span 2"><label>Endereço completo</label><input id="ac_fun_end" /></div>
+      <h4>Tipo de compensação</h4>
+      <div class="field" style="grid-column:span 2"><label>Modelo do acordo</label>
+        <select id="ac_tipo" onchange="gerarAcordo()">
+          <option value="semana">Dentro da mesma semana (dias com mais horas × dias com menos)</option>
+          <option value="entre">Entre semanas, dentro do mesmo mês (art. 59, § 6º)</option>
+          <option value="banco">Banco de horas individual, até 6 meses (art. 59, § 5º)</option>
+        </select></div>
+      <h4>Assinatura</h4>
+      <div class="field"><label>Local</label><input id="ac_local" /></div>
+      <div class="field"><label>Data do acordo</label><input type="date" id="ac_data" /></div>
+    </div>
+    <div id="acordoDoc" class="acordo-doc" contenteditable="true"></div>
+  </div>
+</div>
+
 <script>
   const DAYS_PT = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
   let employees = [];
@@ -482,6 +755,595 @@
     let e = timeToMins(end);
     if (e < s) e += 1440;
     return Math.max(0, (e - s) - (Number(breakMins) || 0));
+  }
+
+
+  // ===== horário por dia (editável) =====
+  let empresaDados = {};
+  function dayInfo(emp, w, d) {
+    const c = (emp.custom && emp.custom[w + '-' + d]) || (emp.diaPadrao && emp.diaPadrao[d]);
+    const start = c ? c.start : emp.start, end = c ? c.end : emp.end;
+    const brk = c ? c.breakMins : emp.breakMins;
+    return { start, end, breakMins: brk, net: calcNetMinutes(start, end, brk), custom: !!(emp.custom && emp.custom[w + '-' + d]), fixo: !c || (emp.custom && emp.custom[w + '-' + d]) ? false : true };
+  }
+  function stdNet() { return timeToMins(document.getElementById('stdWork').value); }
+  function weekTotalOf(emp, w) {
+    let m = 0;
+    for (let d = 0; d < 7; d++) if (!emp.weeks[w][d]) m += dayInfo(emp, w, d).net;
+    return m;
+  }
+  function dataDoDia(w, d) {
+    const m = getMondayOfWeek(document.getElementById('startDate').value); m.setDate(m.getDate() + w * 7 + d);
+    return String(m.getDate()).padStart(2, '0') + '/' + String(m.getMonth() + 1).padStart(2, '0');
+  }
+  function syncPadraoCad(emp) {
+    const cf = emp.cadId && CAD.funcionarios.find(x => x.id === emp.cadId);
+    if (cf) cf.horariosDia = JSON.parse(JSON.stringify(emp.diaPadrao || {}));
+  }
+  function textoPadrao(p) {
+    const ks = Object.keys(p || {}).map(Number).sort((a, b) => a - b);
+    return ks.map(d => `${DAYS_PT[d].slice(0, 3)} ${p[d].start}–${p[d].end} (${formatDuration(calcNetMinutes(p[d].start, p[d].end, p[d].breakMins))})`).join(' · ');
+  }
+  function openDayModal(empId, w, d) {
+    const emp = employees.find(e => e.id === empId); if (!emp) return;
+    const di = dayInfo(emp, w, d);
+    document.getElementById('dayEmpId').value = empId;
+    document.getElementById('dayWeek').value = w;
+    document.getElementById('dayIdx').value = d;
+    document.getElementById('dayStart').value = di.start;
+    document.getElementById('dayEnd').value = di.end;
+    document.getElementById('dayBreak').value = di.breakMins;
+    document.querySelector('input[name="dayEscopo"][value="dia"]').checked = true;
+    document.getElementById('lblDia').textContent = 'este(a) ' + DAYS_PT[d].toLowerCase() + ' (' + dataDoDia(w, d) + ')';
+    document.getElementById('lblSempre').textContent = (d < 5 ? 'Todas as ' + DAYS_PT[d].toLowerCase() + 's-feiras' : 'Todos os ' + DAYS_PT[d].toLowerCase() + 's');
+    const regra = emp.diaPadrao && emp.diaPadrao[d];
+    document.getElementById('dayRegraAtual').textContent = regra ? `Regra atual para este dia da semana (${DAYS_PT[d].toLowerCase()}): ${regra.start} às ${regra.end} (int. ${regra.breakMins}m).` : '';
+    document.getElementById('btnRemRegra').style.display = regra ? '' : 'none';
+    document.getElementById('dayAvisoCad').textContent = emp.cadId ? '' : 'Este funcionário não está no cadastro: a regra vale só nesta escala (cadastre-o em 🗂️ Cadastros para guardar).';
+    document.getElementById('dayModalInfo').textContent = emp.name + ' — ' + DAYS_PT[d] + ', semana ' + (w + 1);
+    updDayNet();
+    document.getElementById('dayModal').classList.add('open');
+  }
+  function updDayNet() {
+    const n = calcNetMinutes(document.getElementById('dayStart').value, document.getElementById('dayEnd').value, document.getElementById('dayBreak').value);
+    const diff = n - stdNet();
+    document.getElementById('dayNetInfo').innerHTML = 'Carga líquida do dia: <strong>' + formatDuration(n) + '</strong>' +
+      (diff === 0 ? ' (igual ao padrão)' : ' (' + (diff > 0 ? '+' : '-') + formatDuration(Math.abs(diff)) + ' em relação ao padrão ' + formatDuration(stdNet()) + ')') +
+      (n > 600 ? '<br><span style="color:#b91c1c">⚠️ Acima de 10h de trabalho no dia (limite legal da compensação).</span>' : '');
+  }
+  function closeDayModal() { document.getElementById('dayModal').classList.remove('open'); }
+  function saveDay() {
+    const emp = employees.find(e => e.id === document.getElementById('dayEmpId').value); if (!emp) return;
+    const w = Number(document.getElementById('dayWeek').value), d = Number(document.getElementById('dayIdx').value);
+    const val = { start: document.getElementById('dayStart').value, end: document.getElementById('dayEnd').value, breakMins: Number(document.getElementById('dayBreak').value) || 0 };
+    emp.custom = emp.custom || {};
+    const esc = document.querySelector('input[name="dayEscopo"]:checked').value;
+    if (esc === 'sempre') {
+      emp.diaPadrao = emp.diaPadrao || {}; emp.diaPadrao[d] = Object.assign({}, val);
+      Object.keys(emp.custom).forEach(k => { if (k.endsWith('-' + d)) delete emp.custom[k]; });   // a regra passa a valer em todos
+      syncPadraoCad(emp);
+    } else {
+      const dias = esc === 'semana' ? [0,1,2,3,4,5,6].filter(i => !emp.weeks[w][i]) : [d];
+      dias.forEach(i => { emp.custom[w + '-' + i] = Object.assign({}, val); });
+    }
+    closeDayModal(); saveLocal(); renderAll();
+  }
+  function removerRegraDia() {
+    const emp = employees.find(e => e.id === document.getElementById('dayEmpId').value); if (!emp) return;
+    const d = Number(document.getElementById('dayIdx').value);
+    if (emp.diaPadrao) delete emp.diaPadrao[d];
+    syncPadraoCad(emp); closeDayModal(); saveLocal(); renderAll();
+  }
+  function resetDay() {
+    const emp = employees.find(e => e.id === document.getElementById('dayEmpId').value); if (!emp) return;
+    const w = Number(document.getElementById('dayWeek').value), d = Number(document.getElementById('dayIdx').value);
+    if (emp.custom) delete emp.custom[w + '-' + d];
+    closeDayModal(); saveLocal(); renderAll();
+  }
+  // semana "compensável": soma = meta semanal, com dias acima e abaixo do padrão
+  function compInfo(emp, w) {
+    const std = stdNet(), alvo = std * 5; let acima = 0, abaixo = 0, tot = 0;
+    for (let d = 0; d < 7; d++) { if (emp.weeks[w][d]) continue; const n = dayInfo(emp, w, d).net; tot += n; if (n > std) acima++; if (n < std) abaixo++; }
+    const difere = acima > 0 || abaixo > 0;
+    return { ok: difere, tot, alvo, bate: tot === alvo };
+  }
+
+
+
+  // ===== CADASTROS (empresas e funcionários) =====
+  let CAD = { empresas: [], funcionarios: [], ativa: null };
+  const uid = p => p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const soDig = s => (s || '').replace(/\D/g, '');
+  function fmtCnpj(s) { const d = soDig(s).padStart(14, '0').slice(-14); return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5'); }
+  function cnpjValido(c) {
+    c = soDig(c); if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
+    const calc = n => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += Number(c[i]) * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return calc(12) === Number(c[12]) && calc(13) === Number(c[13]);
+  }
+  const E = id => document.getElementById(id);
+  function enderecoEmpresa(e) { return [[e.logr, e.num].filter(Boolean).join(', ') + (e.compl ? ' - ' + e.compl : ''), e.bairro].filter(s => s && s.trim()).join(', '); }
+  function empresaAtiva() { return CAD.empresas.find(e => e.id === CAD.ativa) || null; }
+  function nomeEmpresa(e) { return e ? (e.razao || e.fantasia || '') : ''; }
+
+  function popularSelects() {
+    const opts = CAD.empresas.length ? CAD.empresas.map(e => `<option value="${e.id}">${nomeEmpresa(e)} — ${e.cnpj ? fmtCnpj(e.cnpj) : ''}</option>`).join('') : '<option value="">(nenhuma empresa cadastrada)</option>';
+    ['empresaAtiva', 'cf_emp', 'ac_emp_sel'].forEach(id => { const s = E(id); if (!s) return; const keep = s.value; s.innerHTML = opts; s.value = (id === 'cf_emp' && keep && CAD.empresas.some(e => e.id === keep)) ? keep : (CAD.ativa || ''); });
+    const f = E('cf_filtro'); if (f) { const keep = f.value; f.innerHTML = '<option value="">Todas as empresas</option>' + CAD.empresas.map(e => `<option value="${e.id}">${nomeEmpresa(e)}</option>`).join(''); f.value = keep || ''; }
+    const cf = E('selCadFunc'); if (cf) {
+      const lista = CAD.funcionarios.filter(x => !CAD.ativa || x.empresaId === CAD.ativa);
+      cf.innerHTML = lista.length ? lista.map(x => `<option value="${x.id}">${x.nome}${x.cargo ? ' — ' + x.cargo : ''}</option>`).join('') : '<option value="">(nenhum funcionário cadastrado para esta empresa)</option>';
+    }
+    const fo = E('cf_folgas'); if (fo && !fo.options.length) fo.innerHTML = E('empOffPreset').innerHTML;
+  }
+  function setEmpresaAtiva(id) { CAD.ativa = id || null; saveLocal(); renderAll(); }
+  function abrirCadastros(aba) { popularSelects(); renderCadEmpresas(); renderCadFunc(); trocarAba(aba || 'empresas'); E('cadModal').classList.add('open'); }
+  function fecharCadastros() { E('cadModal').classList.remove('open'); popularSelects(); renderAll(); }
+  function trocarAba(a) {
+    E('abaEmpresas').style.display = a === 'empresas' ? 'block' : 'none';
+    E('abaFuncionarios').style.display = a === 'funcionarios' ? 'block' : 'none';
+    E('tabEmp').classList.toggle('on', a === 'empresas'); E('tabFun').classList.toggle('on', a === 'funcionarios');
+  }
+  // ---- empresas
+  const CE = ['cnpj','razao','fantasia','logr','num','compl','bairro','cidade','uf','cep','tel','email','rep','repcargo','repcpf'];
+  function novaEmpresa() { E('ce_id').value = ''; CE.forEach(c => E('ce_' + c).value = ''); E('ce_msg').textContent = ''; E('tituloFormEmp').textContent = 'Nova empresa'; }
+  function renderCadEmpresas() {
+    E('listaEmpresas').innerHTML = CAD.empresas.length ? CAD.empresas.map(e => `<tr class="${e.id === CAD.ativa ? 'ativa' : ''}"><td>${nomeEmpresa(e)}${e.id === CAD.ativa ? ' <b style="color:#1d4ed8">(ativa)</b>' : ''}</td><td>${e.cnpj ? fmtCnpj(e.cnpj) : ''}</td><td>${[e.cidade, e.uf].filter(Boolean).join('/')}</td>
+      <td><button class="mini btn-primary" onclick="ativarEmpresa('${e.id}')">Usar</button><button class="mini btn-light" onclick="editarEmpresa('${e.id}')">Editar</button><button class="mini btn-danger" onclick="excluirEmpresa('${e.id}')">Excluir</button></td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:#64748b">Nenhuma empresa cadastrada. Digite o CNPJ abaixo e clique em Buscar.</td></tr>';
+  }
+  function ativarEmpresa(id) { CAD.ativa = id; saveLocal(); popularSelects(); renderCadEmpresas(); renderAll(); }
+  function editarEmpresa(id) { const e = CAD.empresas.find(x => x.id === id); if (!e) return; E('ce_id').value = id; CE.forEach(c => E('ce_' + c).value = c === 'cnpj' && e.cnpj ? fmtCnpj(e.cnpj) : (e[c] || '')); E('ce_msg').textContent = ''; E('tituloFormEmp').textContent = 'Editando: ' + nomeEmpresa(e); }
+  function excluirEmpresa(id) {
+    const n = CAD.funcionarios.filter(f => f.empresaId === id).length;
+    if (!confirm('Excluir esta empresa' + (n ? ' e seus ' + n + ' funcionário(s) cadastrado(s)' : '') + '?')) return;
+    CAD.empresas = CAD.empresas.filter(e => e.id !== id); CAD.funcionarios = CAD.funcionarios.filter(f => f.empresaId !== id);
+    if (CAD.ativa === id) CAD.ativa = CAD.empresas[0] ? CAD.empresas[0].id : null;
+    saveLocal(); popularSelects(); renderCadEmpresas(); renderCadFunc(); renderAll();
+  }
+  function salvarEmpresa() {
+    const rec = {}; CE.forEach(c => rec[c] = E('ce_' + c).value.trim()); rec.cnpj = soDig(rec.cnpj);
+    if (!rec.razao) { alert('Informe a razão social (ou busque pelo CNPJ).'); return; }
+    if (rec.cnpj && !cnpjValido(rec.cnpj) && !confirm('O CNPJ informado parece inválido. Salvar mesmo assim?')) return;
+    let id = E('ce_id').value;
+    if (id) { const e = CAD.empresas.find(x => x.id === id); Object.assign(e, rec); }
+    else { id = uid('co'); CAD.empresas.push(Object.assign({ id }, rec)); if (!CAD.ativa) CAD.ativa = id; }
+    saveLocal(); popularSelects(); renderCadEmpresas(); novaEmpresa(); E('ce_msg').innerHTML = '<span style="color:#166534">✅ Empresa salva.</span>'; renderAll();
+  }
+  function jsonp(url, ms) {
+    return new Promise((res, rej) => {
+      const cb = 'cb_' + Math.random().toString(36).slice(2), s = document.createElement('script');
+      const to = setTimeout(() => { cleanup(); rej(new Error('timeout')); }, ms || 12000);
+      function cleanup() { clearTimeout(to); delete window[cb]; s.remove(); }
+      window[cb] = d => { cleanup(); res(d); };
+      s.onerror = () => { cleanup(); rej(new Error('erro')); };
+      s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb; document.head.appendChild(s);
+    });
+  }
+  async function getJson(url, ms) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ms || 12000);
+    try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(to); }
+  }
+  async function buscarCnpj() {
+    const c = soDig(E('ce_cnpj').value), msg = E('ce_msg');
+    if (!cnpjValido(c)) { msg.innerHTML = '<span style="color:#b91c1c">CNPJ inválido. Confira os 14 dígitos.</span>'; return; }
+    const btn = E('btnBuscaCnpj'); btn.disabled = true; btn.textContent = '⏳ Buscando…'; msg.textContent = '';
+    const fontes = [
+      ['BrasilAPI (dados da Receita Federal)', async () => { const j = await getJson('https://brasilapi.com.br/api/cnpj/' + 'v1/' + c);
+        const soc = (j.qsa || []).find(s => /administrador/i.test(s.qualificacao_socio || '')) || (j.qsa || [])[0];
+        return { razao: j.razao_social, fantasia: j.nome_fantasia, logr: ((j.descricao_tipo_de_logradouro || '') + ' ' + (j.logradouro || '')).trim(), num: j.numero, compl: j.complemento, bairro: j.bairro, cidade: j.municipio, uf: j.uf, cep: j.cep, tel: j.ddd_telefone_1, email: j.email, situacao: j.descricao_situacao_cadastral, rep: soc && soc.nome_socio, repcargo: soc && soc.qualificacao_socio }; }],
+      ['CNPJ.ws', async () => { const j = await getJson('https://publica.cnpj.ws/cnpj/' + c); const e = j.estabelecimento || {};
+        const soc = (j.socios || []).find(s => /administrador/i.test((s.qualificacao_socio || {}).descricao || '')) || (j.socios || [])[0];
+        return { razao: j.razao_social, fantasia: e.nome_fantasia, logr: ((e.tipo_logradouro || '') + ' ' + (e.logradouro || '')).trim(), num: e.numero, compl: e.complemento, bairro: e.bairro, cidade: (e.cidade || {}).nome, uf: (e.estado || {}).sigla, cep: e.cep, tel: (e.ddd1 || '') + (e.telefone1 || ''), email: e.email, situacao: e.situacao_cadastral, rep: soc && soc.nome, repcargo: soc && (soc.qualificacao_socio || {}).descricao }; }],
+      ['ReceitaWS', async () => { const j = await jsonp('https://receitaws.com.br/v1/cnpj/' + c); if (j.status === 'ERROR') throw new Error(j.message);
+        const soc = (j.qsa || [])[0]; return { razao: j.nome, fantasia: j.fantasia, logr: j.logradouro, num: j.numero, compl: j.complemento, bairro: j.bairro, cidade: j.municipio, uf: j.uf, cep: j.cep, tel: j.telefone, email: j.email, situacao: j.situacao, rep: soc && soc.nome, repcargo: soc && soc.qual }; }]
+    ];
+    let ok = null, fonte = '';
+    for (const [nome, fn] of fontes) { try { const d = await fn(); if (d && d.razao) { ok = d; fonte = nome; break; } } catch (e) {} }
+    btn.disabled = false; btn.textContent = '🔍 Buscar';
+    if (!ok) { msg.innerHTML = '<span style="color:#b91c1c">Não foi possível consultar agora (sem internet, limite de consultas ou CNPJ não encontrado). Preencha os dados manualmente e salve.</span>'; return; }
+    const cap = s => (s || '').toString().trim();
+    E('ce_cnpj').value = fmtCnpj(c);
+    ['razao','fantasia','logr','num','compl','bairro','cidade','uf','cep','tel','email'].forEach(k => { if (ok[k]) E('ce_' + k).value = cap(ok[k]); });
+    if (ok.rep && !E('ce_rep').value) E('ce_rep').value = cap(ok.rep);
+    if (ok.repcargo && !E('ce_repcargo').value) E('ce_repcargo').value = cap(ok.repcargo);
+    msg.innerHTML = `<span style="color:#166534">✅ Dados carregados via ${fonte}.</span> Situação cadastral: <b>${cap(ok.situacao) || '—'}</b>. Confira os dados e informe o representante legal e o CPF dele (sugerido: sócio administrador), depois salve.`;
+  }
+  // ---- funcionários
+  const nomeEmp = id => nomeEmpresa(CAD.empresas.find(e => e.id === id));
+  function novoFunc() { E('cf_id').value = ''; ['nome','cpf','rg','ctps','cargo','end'].forEach(c => E('cf_' + c).value = ''); E('cf_start').value = E('stdStart').value; E('cf_break').value = E('stdBreak').value; E('cf_fim').value = E('stdEnd').value; E('tituloFormFun').textContent = 'Novo funcionário'; mostrarHorariosDia(null); if (CAD.ativa) E('cf_emp').value = CAD.ativa; }
+  function renderCadFunc() {
+    const f = E('cf_filtro').value;
+    const l = CAD.funcionarios.filter(x => !f || x.empresaId === f);
+    E('listaFunc').innerHTML = l.length ? l.map(x => `<tr><td>${x.nome}<br><small style="color:#64748b">${nomeEmp(x.empresaId)}</small></td><td>${x.cpf || ''}</td><td>${x.cargo || ''}</td><td>${x.start}–${x.end}</td>
+      <td><button class="mini btn-primary" onclick="incluirFuncNaEscala('${x.id}')">+ Escala</button><button class="mini btn-light" onclick="editarFunc('${x.id}')">Editar</button><button class="mini btn-danger" onclick="excluirFunc('${x.id}')">Excluir</button></td></tr>`).join('')
+      : '<tr><td colspan="5" style="color:#64748b">Nenhum funcionário cadastrado.</td></tr>';
+  }
+  function editarFunc(id) { const x = CAD.funcionarios.find(f => f.id === id); if (!x) return; E('cf_id').value = id; E('cf_emp').value = x.empresaId;
+    ['nome','cpf','rg','ctps','cargo'].forEach(c => E('cf_' + c).value = x[c] || ''); E('cf_end').value = x.ender || ''; E('cf_start').value = x.start; E('cf_break').value = x.breakMins; E('cf_fim').value = x.end; E('cf_folgas').value = (x.off || [5,6]).join(','); E('tituloFormFun').textContent = 'Editando: ' + x.nome; mostrarHorariosDia(x); }
+  function mostrarHorariosDia(x) { const el = E('cf_hdia'); const tx = x && x.horariosDia && Object.keys(x.horariosDia).length ? textoPadrao(x.horariosDia) : ''; el.style.display = tx ? 'block' : 'none'; el.innerHTML = tx ? `📌 <b>Horários fixos por dia da semana:</b> ${tx} <button class="mini btn-danger" onclick="limparHorariosDia('${x.id}')">Limpar</button>` : ''; }
+  function limparHorariosDia(id) { const x = CAD.funcionarios.find(f => f.id === id); if (!x) return; x.horariosDia = {}; employees.filter(e => e.cadId === id).forEach(e => e.diaPadrao = {}); saveLocal(); mostrarHorariosDia(x); renderAll(); }
+  function excluirFunc(id) { if (!confirm('Excluir este funcionário do cadastro? (ele continua na escala atual, se estiver nela)')) return; CAD.funcionarios = CAD.funcionarios.filter(f => f.id !== id); saveLocal(); renderCadFunc(); popularSelects(); }
+  function salvarFunc() {
+    if (!CAD.empresas.length) { alert('Cadastre uma empresa primeiro.'); return; }
+    const nome = E('cf_nome').value.trim(); if (!nome) { alert('Informe o nome do funcionário.'); return; }
+    const rec = { empresaId: E('cf_emp').value, nome, start: E('cf_start').value || '08:00', breakMins: Number(E('cf_break').value) || 0, end: E('cf_fim').value || '17:24', off: E('cf_folgas').value.split(',').map(Number) };
+    ['cpf','rg','ctps','cargo'].forEach(c => rec[c] = E('cf_' + c).value.trim()); rec.ender = E('cf_end').value.trim();
+    const id = E('cf_id').value;
+    if (id) Object.assign(CAD.funcionarios.find(f => f.id === id), rec); else CAD.funcionarios.push(Object.assign({ id: uid('cf') }, rec));
+    saveLocal(); renderCadFunc(); popularSelects(); novoFunc();
+  }
+  function empDoCadastro(x) {
+    const n = Number(E('numWeeks').value) || 1, flags = [0,1,2,3,4,5,6].map(d => (x.off || [5,6]).includes(d));
+    return { id: uid('emp'), cadId: x.id, name: x.nome, start: x.start, breakMins: x.breakMins, end: x.end, defaultOff: [...flags], weeks: Array.from({ length: n }, () => [...flags]),
+             dados: { cpf: x.cpf, rg: x.rg, ctps: x.ctps, cargo: x.cargo, end: x.ender }, diaPadrao: JSON.parse(JSON.stringify(x.horariosDia || {})) };
+  }
+  function incluirFuncNaEscala(id) {
+    const x = CAD.funcionarios.find(f => f.id === id); if (!x) return;
+    if (employees.some(e => e.cadId === id)) { alert(x.nome + ' já está na escala.'); return; }
+    const e = empDoCadastro(x); employees.push(e); saveLocal(); renderAll(); alert(x.nome + ' incluído(a) na escala.');
+  }
+  function incluirDoCadastro() { const id = E('selCadFunc').value; if (!id) { alert('Cadastre um funcionário primeiro (🗂️ Cadastros).'); return; } incluirFuncNaEscala(id); }
+  function incluirTodosDaEmpresa() {
+    const l = CAD.funcionarios.filter(x => x.empresaId === CAD.ativa && !employees.some(e => e.cadId === x.id));
+    if (!l.length) { alert('Nenhum funcionário novo para incluir (cadastrados dessa empresa já estão na escala ou não há cadastro).'); return; }
+    l.forEach(x => { const e = empDoCadastro(x); employees.push(e); }); saveLocal(); renderAll();
+  }
+
+  // ===== folgas fixas / trabalho em fim de semana =====
+  function trabalhaFds(emp, w) { return { sab: !emp.weeks[w][5], dom: !emp.weeks[w][6] }; }
+  function textoCompens(emp, w) {
+    const fds = trabalhaFds(emp, w);
+    if (!fds.sab && !fds.dom) return '';
+    const folgas = [0,1,2,3,4].filter(d => emp.weeks[w][d]).map(d => DAYS_PT[d]);
+    const q = fds.sab && fds.dom ? 'Sáb e Dom' : fds.dom ? 'Domingo' : 'Sábado';
+    return `Trabalha ${q}` + (folgas.length ? ' · folga compensatória: ' + folgas.join(' e ') : ' · ⚠️ sem folga na semana');
+  }
+  function gridDias(id, flags) {
+    document.getElementById(id).innerHTML = DAYS_PT.map((nm, d) =>
+      `<label><input type="checkbox" value="${d}" ${flags[d] ? 'checked' : ''} onchange="updFolgaResumo()"><span>${nm.slice(0,3)}</span></label>`).join('');
+  }
+  function openFolgaModal(empId) {
+    const emp = employees.find(e => e.id === empId); if (!emp) return;
+    const n = Number(document.getElementById('numWeeks').value) || 1;
+    document.getElementById('folgaEmpId').value = empId;
+    document.getElementById('folgaInfo').textContent = emp.name;
+    const alt = emp.weeks.length > 1 && emp.weeks.some((wk, i) => i > 0 && wk.join() !== emp.weeks[0].join());
+    gridDias('folgaDias', emp.weeks[0]);
+    gridDias('folgaDiasB', emp.weeks[1] || emp.weeks[0]);
+    document.getElementById('folgaModo').value = alt && emp.weeks.every((wk, i) => wk.join() === emp.weeks[i % 2].join()) ? 'alt' : 'fixa';
+    let opts = '<option value="todas">Todas as semanas do período</option>';
+    for (let w = 0; w < n; w++) opts += `<option value="${w}">Somente a semana ${w + 1}</option>`;
+    document.getElementById('folgaEscopo').innerHTML = opts;
+    updFolgaModo();
+    document.getElementById('folgaModal').classList.add('open');
+  }
+  function updFolgaModo() {
+    const alt = document.getElementById('folgaModo').value === 'alt';
+    document.getElementById('boxB').style.display = alt ? 'block' : 'none';
+    document.getElementById('boxEscopo').style.display = alt ? 'none' : 'flex';
+    document.getElementById('lblA').textContent = alt ? 'Semana A (semanas 1, 3, 5…) — 2 dias de folga' : 'Folgas (2 dias)';
+    updFolgaResumo();
+  }
+  const marcados = id => [...document.querySelectorAll('#' + id + ' input:checked')].map(i => Number(i.value));
+  function descFolga(f) {
+    if (f.length !== 2) return '⚠️ Marque exatamente 2 dias (marcados: ' + f.length + ').';
+    const sab = !f.includes(5), dom = !f.includes(6);
+    return '✅ ' + f.map(d => DAYS_PT[d]).join(' e ') + (sab || dom ? ` — trabalha ${sab && dom ? 'sábado e domingo' : dom ? 'domingo' : 'sábado'}` : '');
+  }
+  function updFolgaResumo() {
+    const alt = document.getElementById('folgaModo').value === 'alt';
+    document.getElementById('folgaResumo').innerHTML = alt ? 'Semana A: ' + descFolga(marcados('folgaDias')) + '<br>Semana B: ' + descFolga(marcados('folgaDiasB')) : descFolga(marcados('folgaDias'));
+  }
+  function closeFolgaModal() { document.getElementById('folgaModal').classList.remove('open'); }
+  function saveFolga() {
+    const emp = employees.find(e => e.id === document.getElementById('folgaEmpId').value); if (!emp) return;
+    const alt = document.getElementById('folgaModo').value === 'alt';
+    const A = marcados('folgaDias'), B = marcados('folgaDiasB');
+    if (A.length !== 2 || (alt && B.length !== 2)) { alert('Cada semana precisa de exatamente 2 dias de folga.'); return; }
+    const fl = arr => [0,1,2,3,4,5,6].map(d => arr.includes(d));
+    const n = Number(document.getElementById('numWeeks').value) || 1;
+    const tot = Math.max(n, emp.weeks.length);
+    if (alt) { for (let w = 0; w < tot; w++) emp.weeks[w] = fl(w % 2 === 0 ? A : B); emp.defaultOff = fl(A); emp.altOff = [fl(A), fl(B)]; }
+    else {
+      const esc = document.getElementById('folgaEscopo').value;
+      for (let w = 0; w < tot; w++) if (esc === 'todas' || Number(esc) === w) emp.weeks[w] = fl(A);
+      if (esc === 'todas') { emp.defaultOff = fl(A); emp.altOff = null; }
+    }
+    closeFolgaModal(); saveLocal(); renderAll();
+  }
+  // clicar numa FOLGA: trabalhar nesse dia e levar a folga para outro dia
+  function openTroca(empId, w, d) {
+    const emp = employees.find(e => e.id === empId); if (!emp) return;
+    const n = Number(document.getElementById('numWeeks').value) || 1;
+    document.getElementById('trocaEmpId').value = empId; document.getElementById('trocaW').value = w; document.getElementById('trocaD').value = d;
+    document.getElementById('trocaInfo').innerHTML = `<b>${emp.name}</b> passa a <b>trabalhar na ${DAYS_PT[d]}</b> (semana ${w + 1}). Em qual dia fica a folga?`;
+    document.getElementById('trocaNova').innerHTML = [0,1,2,3,4,5,6].filter(x => !emp.weeks[w][x]).map(x => `<option value="${x}">${DAYS_PT[x]}</option>`).join('');
+    document.getElementById('trocaModal').classList.add('open');
+  }
+  function saveTroca() {
+    const emp = employees.find(e => e.id === document.getElementById('trocaEmpId').value); if (!emp) return;
+    const w0 = Number(document.getElementById('trocaW').value), d = Number(document.getElementById('trocaD').value), nova = Number(document.getElementById('trocaNova').value);
+    const esc = document.getElementById('trocaEscopo').value;
+    const n = Math.max(Number(document.getElementById('numWeeks').value) || 1, emp.weeks.length);
+    for (let w = 0; w < n; w++) {
+      const aplica = esc === 'uma' ? w === w0 : esc === 'todas' ? true : (w >= w0 && (w - w0) % 2 === 0);
+      if (!aplica) continue;
+      const a = emp.weeks[w]; if (a[d] === true && a[nova] === false) { a[d] = false; a[nova] = true; }
+    }
+    if (esc === 'todas' && emp.defaultOff && emp.defaultOff[d] && !emp.defaultOff[nova]) { emp.defaultOff[d] = false; emp.defaultOff[nova] = true; emp.altOff = null; }
+    document.getElementById('trocaModal').classList.remove('open'); saveLocal(); renderAll();
+  }
+  // maior sequência de dias trabalhados seguidos (atravessa as semanas do período)
+  function maxSeqTrabalho(emp, n) {
+    let max = 0, cur = 0;
+    for (let w = 0; w < n; w++) for (let d = 0; d < 7; d++) { if (emp.weeks[w][d]) cur = 0; else { cur++; if (cur > max) max = cur; } }
+    return max;
+  }
+
+  // ===== acordo de compensação =====
+  let acordoCtx = null;
+  const CAMPOS_EMP = ['nome','cnpj','end','cidade','cep','rep','repcargo','repcpf'];
+  const CAMPOS_FUN = ['cpf','rg','ctps','cargo','end'];
+  function v(id) { return (document.getElementById(id).value || '').trim(); }
+  function ph(s, ph) { return s ? s : '<span style="background:#fef9c3">[' + ph + ']</span>'; }
+  function abrirAcordo(empId, w) {
+    const emp = employees.find(e => e.id === empId); if (!emp) return;
+    acordoCtx = { empId, w };
+    CAMPOS_EMP.forEach(c => document.getElementById('ac_emp_' + c).value = empresaDados[c] || '');
+    popularSelects(); preencherEmpresaAcordo(CAD.ativa);
+    { const nS = Number(document.getElementById('numWeeks').value) || 1; let difSem = false; for (let k = 0; k < nS; k++) if (weekTotalOf(emp, k) !== stdNet() * 5) difSem = true; document.getElementById('ac_tipo').value = (nS > 1 && difSem) ? 'entre' : 'semana'; }
+    emp.dados = emp.dados || {};
+    document.getElementById('ac_fun_nome').value = emp.name;
+    const cf = emp.cadId && CAD.funcionarios.find(x => x.id === emp.cadId);
+    const dd = cf ? { cpf: cf.cpf, rg: cf.rg, ctps: cf.ctps, cargo: cf.cargo, end: cf.ender } : emp.dados;
+    CAMPOS_FUN.forEach(c => document.getElementById('ac_fun_' + c).value = (dd && dd[c]) || emp.dados[c] || '');
+    document.getElementById('ac_local').value = empresaDados.local || empresaDados.cidade || '';
+    document.getElementById('ac_data').value = new Date().toISOString().slice(0, 10);
+    gerarAcordo();
+    document.getElementById('acordoModal').classList.add('open');
+  }
+  function preencherEmpresaAcordo(id) {
+    const e = CAD.empresas.find(x => x.id === id); if (!e) return;
+    const s = (k, val) => document.getElementById('ac_emp_' + k).value = val || '';
+    s('nome', nomeEmpresa(e)); s('cnpj', e.cnpj ? fmtCnpj(e.cnpj) : ''); s('end', enderecoEmpresa(e)); s('cidade', [e.cidade, e.uf].filter(Boolean).join('/')); s('cep', e.cep);
+    s('rep', e.rep); s('repcargo', e.repcargo); s('repcpf', e.repcpf);
+    if (!document.getElementById('ac_local').value) document.getElementById('ac_local').value = e.cidade || '';
+    document.getElementById('ac_emp_sel').value = id;
+  }
+  function trocarEmpresaAcordo(id) { CAD.ativa = id; preencherEmpresaAcordo(id); gerarAcordo(); }
+  function fecharAcordo() { document.getElementById('acordoModal').classList.remove('open'); }
+  function imprimirAcordo() {
+    document.body.classList.add('printing-acordo');
+    const tituloAnt = document.title;
+    const empAc = acordoCtx && employees.find(e => e.id === acordoCtx.empId);
+    if (empAc) {
+      const ini = getMondayOfWeek(document.getElementById('startDate').value); ini.setDate(ini.getDate() + acordoCtx.w * 7);
+      document.title = limparNomeArquivo('Acordo de compensação - ' + empAc.name + ' - semana de ' + formatDateBR(ini).replace(/\//g, '-'));
+    }
+    const fim = () => { document.body.classList.remove('printing-acordo'); document.title = tituloAnt; window.removeEventListener('afterprint', fim); };
+    window.addEventListener('afterprint', fim);
+    window.print();
+  }
+
+  // ===== Exportar para Word (.doc) — o usuário escolhe entre PDF (impressão) ou Word =====
+  const WORD_EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F]/gu;
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const WORD_CSS_ESCALA = `
+    body{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:9pt;color:#0f172a}
+    p{margin:0}
+    p.wk{margin:9pt 0 3pt;font-size:11pt;font-weight:bold;color:#0f172a;page-break-after:avoid}
+    table.esc{border-collapse:collapse;width:100%}
+    table.esc tr{page-break-inside:avoid}
+    table.esc th{background:#0f172a;color:#ffffff;border:1pt solid #64748b;padding:3pt 4pt;font-size:9pt;font-weight:bold;text-align:center}
+    table.esc th small{font-size:7.5pt;font-weight:normal;color:#cbd5e1}
+    table.esc td{border:1pt solid #64748b;padding:3pt 4pt;text-align:center;vertical-align:middle;font-size:9pt}
+    table.esc td.emp-col{text-align:left;background:#f8fafc;padding:3pt 6pt}
+    .emp-name{font-weight:bold;font-size:10pt;color:#0f172a}
+    .emp-meta{font-size:8pt;color:#475569}
+    .badge-we{font-size:7.5pt;font-weight:bold;color:#5b21b6;border:1pt solid #c4b5fd;background:#ede9fe}
+    .badge-alert{font-size:7.5pt;font-weight:bold;color:#b91c1c;background:#fee2e2}
+    td.cell-folga{background:#fef3c7;color:#92400e;font-weight:bold}
+    td.divergent{background:#ffe4e6}
+    .hours-tag{font-weight:bold;font-size:9.5pt;color:#0f172a}
+    td.divergent .hours-tag{color:#be123c}
+    .net-tag{font-size:8pt;font-weight:bold;color:#0284c7}
+    td.divergent .net-tag{color:#e11d48}
+    .tag-comp{font-size:7pt;font-weight:bold;color:#92400e}
+    .edit-mark{font-size:7pt;font-weight:bold;color:#7c3aed}
+    td.total-col{background:#eff6ff;font-weight:bold;color:#1e3a8a}
+    table.sig{border-collapse:collapse;width:100%}
+    table.sig td{border:none;text-align:center;font-size:9pt}
+    table.sig td.sg{border-top:1pt solid #0f172a;padding-top:3pt}
+  `;
+  const WORD_CSS_ACORDO = `
+    body{font-family:'Times New Roman',Georgia,serif;font-size:12.5pt;color:#000000}
+    h2{text-align:center;font-size:14pt;margin:0 0 12pt;text-transform:uppercase}
+    p{margin:0 0 7pt;text-align:justify;line-height:150%}
+    table{border-collapse:collapse;width:100%;margin:6pt 0 9pt;font-size:11pt}
+    td,th{border:1pt solid #000000;padding:3pt 5pt;text-align:center;color:#000000}
+    th{background:#e5e7eb;font-weight:bold}
+    table.sig{margin:0}
+    table.sig td{border:none;text-align:center;font-size:11pt;line-height:130%}
+    table.sig td.sg{border-top:1pt solid #000000;padding-top:3pt}
+  `;
+
+  function baixarArquivo(blob, nome) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nome;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  // Monta um arquivo .doc (HTML do Word em formato MHTML) com página A4, orientação, margens, rodapé e logo embutidos.
+  function baixarWord(nomeBase, corpo, o) {
+    const pag = o.paisagem
+      ? 'size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:28pt 30pt 44pt 30pt'
+      : 'size:595.3pt 841.9pt;mso-page-orientation:portrait;margin:51pt 51pt 51pt 51pt';
+    const rodape = o.rodape
+      ? '<div style="mso-element:footer" id="f1"><p class="MsoFooter" align="center" style="text-align:center;font-size:9pt;font-weight:bold;color:#334155">' + escH(o.rodape) + '</p></div>'
+      : '';
+    const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + escH(nomeBase) + '</title>' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+      '<style>@page WordSection1{' + pag + (o.rodape ? ';mso-footer:f1' : '') + '}div.WordSection1{page:WordSection1}' + o.css + '</style></head>' +
+      '<body><div class="WordSection1">' + corpo.replace(WORD_EMOJI, '') + '</div>' + rodape + '</body></html>';
+    const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/.{1,76}/g, '$&\r\n');
+    const B = '----=_NextPart_muller_' + Date.now();
+    let mht = 'MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="' + B + '"; type="text/html"\r\n\r\n';
+    mht += '--' + B + '\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/muller/documento.htm\r\n\r\n' + b64(html) + '\r\n';
+    if (o.logo) mht += '--' + B + '\r\nContent-Type: ' + o.logo.mime + '\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/muller/logo.png\r\n\r\n' + o.logo.b64.replace(/.{1,76}/g, '$&\r\n') + '\r\n';
+    mht += '--' + B + '--\r\n';
+    baixarArquivo(new Blob([mht], { type: 'application/msword' }), limparNomeArquivo(nomeBase) + '.doc');
+  }
+
+  function logoWord() {
+    const img = document.getElementById('printLogoImg'); if (!img) return null;
+    const m = /^data:([^;]+);base64,(.+)$/.exec(img.getAttribute('src') || ''); if (!m) return null;
+    const h = 46, w = Math.round(h * ((img.naturalWidth || 3) / (img.naturalHeight || 1)));
+    return { mime: m[1], b64: m[2], w, h };
+  }
+
+  function corpoEscalaWord(logo) {
+    const tit = document.getElementById('printTitleText').textContent;
+    const per = document.getElementById('printPeriodText').textContent;
+    const emi = document.getElementById('printGeneratedAt').textContent;
+    let h = '<table style="width:100%;border-collapse:collapse"><tr>' +
+      (logo ? '<td bgcolor="#020617" width="' + (logo.w + 24) + '" style="background:#020617;padding:4pt 8pt;border:none"><img src="file:///C:/muller/logo.png" width="' + logo.w + '" height="' + logo.h + '"></td>' : '') +
+      '<td style="padding-left:10pt;border:none"><div style="font-size:15pt;font-weight:bold">' + escH(tit) + '</div><div style="font-size:9pt;color:#334155">' + escH(per) + '</div></td>' +
+      '<td align="right" style="text-align:right;font-size:9pt;border:none"><b>Muller Software</b><br>Contato: 21 9 8050 3702<br><span style="color:#64748b">' + escH(emi) + '</span></td></tr></table>' +
+      '<p style="border-bottom:1.5pt solid #0f172a;font-size:2pt;line-height:2pt;margin-bottom:4pt">&nbsp;</p>';
+
+    const cont = document.getElementById('weeksContainer').cloneNode(true);
+    cont.querySelectorAll('.no-print,button,.drag-hint').forEach(n => n.remove());
+    cont.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => { if (/^(on|draggable|title)/i.test(a.name)) n.removeAttribute(a.name); }));
+    cont.querySelectorAll('.week-block').forEach(wb => {
+      const tb = wb.querySelector('table'); if (!tb) return;
+      tb.className = 'esc'; tb.setAttribute('width', '100%'); tb.setAttribute('cellspacing', '0'); tb.setAttribute('cellpadding', '0');
+      tb.removeAttribute('style');
+      tb.querySelectorAll('th small').forEach(s => s.before(document.createElement('br')));
+      tb.querySelectorAll('.hours-tag').forEach(s => s.after(document.createElement('br')));
+      tb.querySelectorAll('.edit-mark,.tag-comp').forEach(s => s.before(document.createElement('br')));
+      tb.querySelectorAll('th').forEach(c => c.setAttribute('bgcolor', '#0F172A'));
+      tb.querySelectorAll('td.emp-col').forEach(c => { c.setAttribute('bgcolor', '#F8FAFC'); c.setAttribute('width', '26%'); });
+      const th0 = tb.querySelector('th'); if (th0) { th0.setAttribute('width', '26%'); th0.style.textAlign = 'left'; }
+      tb.querySelectorAll('td.cell-folga').forEach(c => c.setAttribute('bgcolor', '#FEF3C7'));
+      tb.querySelectorAll('td.divergent').forEach(c => c.setAttribute('bgcolor', '#FFE4E6'));
+      tb.querySelectorAll('td.total-col').forEach(c => c.setAttribute('bgcolor', '#EFF6FF'));
+      h += '<p class="wk">' + escH(wb.querySelector('h3').textContent.replace(WORD_EMOJI, '').trim()) + '</p>' + tb.outerHTML;
+    });
+    h += '<p style="font-size:14pt;line-height:14pt">&nbsp;</p><table class="sig" width="100%" cellspacing="0"><tr>' +
+      '<td width="10%"></td><td class="sg" width="32%">Responsável pela Escala / RH</td><td width="16%"></td><td class="sg" width="32%">Gerência / Supervisão</td><td width="10%"></td></tr></table>';
+    return h;
+  }
+
+  function corpoAcordoWord() {
+    const d = document.getElementById('acordoDoc').cloneNode(true);
+    d.querySelectorAll('.assin').forEach(a => {
+      const cel = [...a.children];
+      const mt = parseFloat(a.style.marginTop) || 46;
+      const pt = Math.round(mt * 0.75);
+      a.outerHTML = '<p style="margin:0;font-size:' + pt + 'pt;line-height:' + pt + 'pt">&nbsp;</p>' +
+        '<table class="sig" width="100%" cellspacing="0"><tr><td width="4%"></td><td class="sg" width="42%">' + (cel[0] ? cel[0].innerHTML : '') +
+        '</td><td width="8%"></td><td class="sg" width="42%">' + (cel[1] ? cel[1].innerHTML : '') + '</td><td width="4%"></td></tr></table>';
+    });
+    return d.innerHTML;
+  }
+
+  function nomeAcordoArquivo() {
+    const empAc = acordoCtx && employees.find(e => e.id === acordoCtx.empId);
+    if (!empAc) return 'Acordo de compensação';
+    const ini = getMondayOfWeek(document.getElementById('startDate').value); ini.setDate(ini.getDate() + acordoCtx.w * 7);
+    return limparNomeArquivo('Acordo de compensação - ' + empAc.name + ' - semana de ' + formatDateBR(ini).replace(/\//g, '-'));
+  }
+
+  function exportarAcordoWord() {
+    if (!acordoCtx) return;
+    baixarWord(nomeAcordoArquivo(), corpoAcordoWord(), { paisagem: false, css: WORD_CSS_ACORDO });
+  }
+  function exportarEscalaWord() {
+    const logo = logoWord();
+    baixarWord(nomeArquivoEscala(), corpoEscalaWord(logo), { paisagem: true, css: WORD_CSS_ESCALA, rodape: 'Muller Software - Contato - 21 9 8050 3702', logo });
+  }
+
+  function dataExtenso(iso) {
+    if (!iso) return '____ de ______________ de ______';
+    const m = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const [y, mo, d] = iso.split('-').map(Number);
+    return d + ' de ' + m[mo - 1] + ' de ' + y;
+  }
+  function gerarAcordo() {
+    if (!acordoCtx) return;
+    const emp = employees.find(e => e.id === acordoCtx.empId); if (!emp) return;
+    const w = acordoCtx.w;
+    // guarda dados informados
+    CAMPOS_EMP.forEach(c => empresaDados[c] = v('ac_emp_' + c));
+    empresaDados.local = v('ac_local');
+    emp.dados = emp.dados || {}; CAMPOS_FUN.forEach(c => emp.dados[c] = v('ac_fun_' + c));
+    const nomeFun = v('ac_fun_nome') || emp.name; emp.name = nomeFun;
+    const cf = emp.cadId && CAD.funcionarios.find(x => x.id === emp.cadId);
+    if (cf) { cf.nome = nomeFun; cf.cpf = v('ac_fun_cpf'); cf.rg = v('ac_fun_rg'); cf.ctps = v('ac_fun_ctps'); cf.cargo = v('ac_fun_cargo'); cf.ender = v('ac_fun_end'); }
+    const ce = CAD.empresas.find(x => x.id === CAD.ativa);
+    if (ce) { ce.rep = v('ac_emp_rep'); ce.repcargo = v('ac_emp_repcargo'); ce.repcpf = v('ac_emp_repcpf'); }
+    saveLocal();
+
+    const monday = getMondayOfWeek(document.getElementById('startDate').value);
+    const ini = new Date(monday); ini.setDate(monday.getDate() + w * 7);
+    const fim = new Date(ini); fim.setDate(ini.getDate() + 6);
+    const std = stdNet(), alvo = std * 5;
+    let linhas = '', tot = 0;
+    for (let d = 0; d < 7; d++) {
+      const cur = new Date(ini); cur.setDate(ini.getDate() + d);
+      const dt = String(cur.getDate()).padStart(2,'0') + '/' + String(cur.getMonth()+1).padStart(2,'0');
+      if (emp.weeks[w][d]) { linhas += `<tr><td>${DAYS_PT[d]}</td><td>${dt}</td><td colspan="5">Descanso / folga</td></tr>`; continue; }
+      const di = dayInfo(emp, w, d); tot += di.net; const df = di.net - std;
+      linhas += `<tr><td>${DAYS_PT[d]}</td><td>${dt}</td><td>${di.start}</td><td>${di.breakMins} min</td><td>${di.end}</td><td>${formatDuration(di.net)}</td><td>${df === 0 ? '—' : (df > 0 ? '+' : '-') + formatDuration(Math.abs(df))}</td></tr>`;
+    }
+    linhas += `<tr><th colspan="5" style="text-align:right">Total da semana</th><th>${formatDuration(tot)}</th><th></th></tr>`;
+    const emp1 = ph(v('ac_emp_nome'), 'RAZÃO SOCIAL'), cnpj = ph(v('ac_emp_cnpj'), 'CNPJ');
+    const endEmp = [v('ac_emp_end'), v('ac_emp_cidade'), v('ac_emp_cep') ? 'CEP ' + v('ac_emp_cep') : ''].filter(Boolean).join(', ');
+    const rep = v('ac_emp_rep') ? `${v('ac_emp_rep')}${v('ac_emp_repcargo') ? ', ' + v('ac_emp_repcargo') : ''}${v('ac_emp_repcpf') ? ', CPF nº ' + v('ac_emp_repcpf') : ''}` : ph('', 'REPRESENTANTE LEGAL');
+    const periodo = formatDateBR(ini) + ' a ' + formatDateBR(fim);
+    const dif = tot - alvo;
+    const notaSoma = dif === 0 ? '' : `<p style="background:#fef9c3"><b>[ATENÇÃO – editar ou apagar antes de imprimir]</b> A soma desta semana (${formatDuration(tot)}) ${dif > 0 ? 'excede' : 'fica abaixo d'}${dif > 0 ? '' : 'a'} jornada semanal de ${formatDuration(alvo)} em ${formatDuration(Math.abs(dif))}. ${dif > 0 ? 'Esse excedente não é compensado por este acordo e deve ser pago como hora extraordinária, ou os horários devem ser ajustados.' : 'Confirme se a diferença será compensada em outra semana ou ajuste os horários.'}</p>`;
+    // período completo da escala (todas as semanas) e saldo de horas
+    const nSem = Number(document.getElementById('numWeeks').value) || 1;
+    let linhasSem = '', saldo = 0, semMaior = 0;
+    for (let wk = 0; wk < nSem; wk++) {
+      const ws = new Date(monday); ws.setDate(monday.getDate() + wk * 7); const we = new Date(ws); we.setDate(ws.getDate() + 6);
+      const tw = weekTotalOf(emp, wk), dw = tw - alvo; saldo += dw; if (tw > semMaior) semMaior = tw;
+      linhasSem += `<tr><td>Semana ${wk + 1}</td><td>${formatDateBR(ws)} a ${formatDateBR(we)}</td><td>${formatDuration(tw)}</td><td>${dw === 0 ? '—' : (dw > 0 ? '+' : '-') + formatDuration(Math.abs(dw))}</td></tr>`;
+    }
+    linhasSem += `<tr><th colspan="2" style="text-align:right">Total do período (${nSem} sem. × ${formatDuration(alvo)} = ${formatDuration(alvo * nSem)})</th><th>${formatDuration(alvo * nSem + saldo)}</th><th>${saldo === 0 ? 'saldo zerado' : (saldo > 0 ? '+' : '-') + formatDuration(Math.abs(saldo))}</th></tr>`;
+    const iniP = new Date(monday), fimP = new Date(monday); fimP.setDate(monday.getDate() + nSem * 7 - 1);
+    const periodoTodo = formatDateBR(iniP) + ' a ' + formatDateBR(fimP);
+    const tipo = document.getElementById('ac_tipo').value;
+    const prazo = tipo === 'banco' ? 'no prazo máximo de 6 (seis) meses' : 'dentro do mesmo mês';
+    const quadroDia = `<table><thead><tr><th>Dia</th><th>Data</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Horas líquidas</th><th>Diferença p/ ${formatDuration(std)}</th></tr></thead><tbody>${linhas}</tbody></table>`;
+    const quadroSem = `<table><thead><tr><th>Semana</th><th>Período</th><th>Horas na semana</th><th>Diferença p/ ${formatDuration(alvo)}</th></tr></thead><tbody>${linhasSem}</tbody></table>`;
+    const cl = []; let n = 0; const C = txt => `<p><b>Cláusula ${++n}ª –</b> ${txt}</p>`;
+    cl.push(C(`A jornada contratual do(a) EMPREGADO(A) é de <b>${formatDuration(std)}</b> de trabalho efetivo por dia, em 5 (cinco) dias por semana, totalizando <b>${formatDuration(alvo)}</b> semanais, com 2 (dois) dias de descanso semanal.`));
+    if (tipo === 'semana') {
+      cl.push(C(`Para atender à organização da escala, as partes ajustam que, na semana de <b>${periodo}</b>, a jornada será distribuída conforme o quadro abaixo, com acréscimo de horas em alguns dias, compensado pela redução em outros dias da mesma semana, de modo que a duração semanal do trabalho não ultrapasse <b>${formatDuration(alvo)}</b>:`) + notaSoma + quadroDia);
+      cl.push(C(`As horas trabalhadas além de ${formatDuration(std)} em determinados dias não serão pagas como horas extraordinárias, por serem integralmente compensadas dentro do período indicado na cláusula anterior, respeitado o limite máximo de 10 (dez) horas de trabalho por dia.`));
+    } else {
+      cl.push(C(`Para atender à organização da escala, as partes ajustam que, no período de <b>${periodoTodo}</b>, a jornada será distribuída de forma diferente entre os dias e as semanas, conforme a escala de trabalho que integra este acordo. O quadro abaixo mostra a distribuição diária da semana de <b>${periodo}</b>:`) + quadroDia);
+      cl.push(C(`<b>Compensação entre semanas.</b> A carga horária inferior a ${formatDuration(alvo)} verificada em determinada(s) semana(s) será compensada por outra(s) semana(s) com carga superior, ${prazo}, de modo que a soma das horas efetivamente trabalhadas no período não ultrapasse a soma das jornadas semanais contratuais, resultando em saldo de horas zerado ao final da compensação, conforme o resumo semanal abaixo:`) + quadroSem + (saldo !== 0 ? `<p style="background:#fef9c3"><b>[ATENÇÃO – editar ou apagar antes de imprimir]</b> A soma do período apresenta saldo de ${saldo > 0 ? '+' : '-'}${formatDuration(Math.abs(saldo))} em relação à jornada contratual. ${saldo > 0 ? 'As horas acima do contratado, se não forem compensadas no prazo, devem ser pagas como horas extraordinárias.' : 'Informe em qual período futuro o saldo negativo será compensado, ou ajuste os horários.'}</p>` : ''));
+      cl.push(C(`<b>Limites.</b> Em nenhuma hipótese a jornada diária ultrapassará 10 (dez) horas de trabalho efetivo, nem a duração do trabalho em qualquer semana ultrapassará 44 (quarenta e quatro) horas, observado o intervalo para repouso e alimentação.`));
+      cl.push(C(`<b>Controle.</b> As horas trabalhadas e compensadas serão registradas no controle de jornada da EMPREGADORA, com acesso do(a) EMPREGADO(A) ao saldo, que será informado mensalmente.`));
+      cl.push(C(`<b>Ausência de pagamento como hora extra.</b> As horas trabalhadas além de ${formatDuration(std)} por dia ou de ${formatDuration(alvo)} por semana, desde que compensadas ${prazo}, nos termos acima, não serão pagas como horas extraordinárias. As horas não compensadas no prazo serão pagas como horas extraordinárias, com o adicional de, no mínimo, 50% (cinquenta por cento), na forma da lei e da norma coletiva aplicável.`));
+    }
+    cl.push(C(`O intervalo para repouso e alimentação consta dos quadros e da escala e não é computado na jornada de trabalho.`));
+    cl.push(C(`Se o contrato de trabalho for rescindido antes da compensação integral das horas, o(a) EMPREGADO(A) fará jus ao pagamento das horas excedentes não compensadas, calculadas sobre a remuneração da data da rescisão, com o adicional legal de horas extraordinárias (CLT, art. 59, § 3º).${tipo !== 'semana' ? ' <span style="background:#fef9c3">[Definir com o jurídico: tratamento de eventual saldo negativo de horas na rescisão.]</span>' : ''}`));
+    cl.push(C(`Qualquer trabalho além da jornada ajustada neste acordo, ou em dia de descanso ou feriado, será tratado como hora extraordinária, nos termos da lei e da norma coletiva aplicável.`));
+    cl.push(C(`Este acordo vigora para o período indicado ${tipo === 'semana' ? 'na cláusula 2ª' : 'na cláusula 2ª (' + periodoTodo + ')'}, podendo ser renovado ou revogado por escrito, por qualquer das partes. Havendo convenção ou acordo coletivo aplicável à categoria, prevalecerão as suas disposições naquilo que forem mais favoráveis ao(à) EMPREGADO(A) ou exigirem formalidade não prevista neste instrumento.`));
+    document.getElementById('acordoDoc').innerHTML = `
+<h2>Acordo Individual de Compensação de Horas de Trabalho${tipo === 'banco' ? ' (Banco de Horas)' : ''}</h2>
+<p>Pelo presente instrumento particular, de um lado <b>${emp1}</b>, inscrita no CNPJ sob nº <b>${cnpj}</b>, com sede em ${ph(endEmp, 'ENDEREÇO DA EMPRESA')}, neste ato representada por ${rep}, doravante denominada <b>EMPREGADORA</b>, e de outro lado <b>${nomeFun}</b>, portador(a) do CPF nº ${ph(v('ac_fun_cpf'), 'CPF')}, RG nº ${ph(v('ac_fun_rg'), 'RG')}, CTPS nº ${ph(v('ac_fun_ctps'), 'CTPS/SÉRIE/UF')}, exercendo a função de ${ph(v('ac_fun_cargo'), 'CARGO')}, residente e domiciliado(a) em ${ph(v('ac_fun_end'), 'ENDEREÇO DO EMPREGADO')}, doravante denominado(a) <b>EMPREGADO(A)</b>, têm entre si justo e acordado o que segue, com fundamento no art. 7º, inciso XIII, da Constituição Federal e no art. 59, §§ 2º e 6º, da Consolidação das Leis do Trabalho:</p>
+${cl.join('\n')}
+<p>E, por estarem de acordo, firmam o presente em 2 (duas) vias de igual teor.</p>
+<p style="margin-top:14px">${ph(v('ac_local'), 'LOCAL')}, ${dataExtenso(document.getElementById('ac_data').value)}.</p>
+<div class="assin"><div>${emp1}<br>EMPREGADORA</div><div>${nomeFun}<br>EMPREGADO(A)</div></div>
+<div class="assin" style="margin-top:34px"><div>Testemunha 1<br>CPF:</div><div>Testemunha 2<br>CPF:</div></div>`;
   }
 
   function recalcStdEnd() {
@@ -522,7 +1384,9 @@
     employees.forEach(emp => {
       if (!emp.weeks) emp.weeks = [];
       while (emp.weeks.length < numWeeks) {
-        const base = emp.weeks[0] ? [...emp.weeks[0]] : [...emp.defaultOff];
+        // semana nova segue o padrão do funcionário (fixo ou alternado), não a cópia da semana 1 ajustada à mão
+        const k = emp.weeks.length;
+        const base = (emp.altOff && emp.altOff.length === 2) ? [...emp.altOff[k % 2]] : [...(emp.defaultOff || emp.weeks[0] || [false,false,false,false,false,true,true])];
         emp.weeks.push(base);
       }
     });
@@ -635,6 +1499,32 @@
     renderAll();
   }
 
+  // ---- nome do arquivo PDF: o navegador usa o título da página como nome sugerido ao "Salvar como PDF"
+  function limparNomeArquivo(t) { return String(t).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function competenciaEscala() {
+    // mês/ano a que a escala se refere: o mês que tem mais dias dentro do período (empate: o mais recente)
+    const v = document.getElementById('startDate').value; if (!v) return '';
+    const n = Number(document.getElementById('numWeeks').value) || 1;
+    const seg = getMondayOfWeek(v), cont = {};
+    for (let i = 0; i < n * 7; i++) {
+      const d = new Date(seg); d.setDate(seg.getDate() + i);
+      const k = d.getFullYear() * 100 + d.getMonth() + 1; cont[k] = (cont[k] || 0) + 1;
+    }
+    let melhor = null;
+    Object.keys(cont).map(Number).sort((a, b) => a - b).forEach(k => { if (melhor === null || cont[k] >= cont[melhor]) melhor = k; });
+    return String(melhor % 100).padStart(2, '0') + '-' + Math.floor(melhor / 100);
+  }
+  function nomeArquivoEscala() {
+    const comp = competenciaEscala();
+    let quem = '';
+    if (employees.length === 1) quem = employees[0].name;
+    else if (employees.length > 1) { const e = empresaAtiva(); quem = (e ? nomeEmpresa(e) + ' ' : '') + '(' + employees.length + ' funcionários)'; }
+    return limparNomeArquivo(['Escala 5x2', quem, comp ? 'Competência ' + comp : ''].filter(Boolean).join(' - '));
+  }
+  window.addEventListener('beforeprint', () => {
+    if (!document.body.classList.contains('printing-acordo')) document.title = nomeArquivoEscala();
+  });
+
   function renderAll() {
     const startDateVal = document.getElementById('startDate').value;
     const numWeeks = Number(document.getElementById('numWeeks').value) || 1;
@@ -642,6 +1532,7 @@
     const stdNetMins = timeToMins(document.getElementById('stdWork').value);
 
     ensureWeeksForEmployees(numWeeks);
+    if (typeof popularSelects === 'function') popularSelects();
 
     const monday = getMondayOfWeek(startDateVal);
     const endPeriod = new Date(monday);
@@ -653,7 +1544,9 @@
       `<strong>Regra Padrão:</strong> Entrada ${document.getElementById('stdStart').value} | Intervalo ${document.getElementById('stdBreak').value} min | Saída ${document.getElementById('stdEnd').value} (<strong>${formatDuration(stdNetMins)}/dia</strong>).`;
 
     document.getElementById('printTitleText').textContent = titleVal;
-    document.getElementById('printPeriodText').textContent = 'Período: ' + periodText;
+    if (!document.body.classList.contains('printing-acordo')) document.title = nomeArquivoEscala();
+    const _ea = empresaAtiva();
+    document.getElementById('printPeriodText').textContent = (_ea ? nomeEmpresa(_ea) + (_ea.cnpj ? ' — CNPJ ' + fmtCnpj(_ea.cnpj) : '') + ' · ' : '') + 'Período: ' + periodText;
     document.getElementById('printGeneratedAt').textContent = 'Emitido em: ' + new Date().toLocaleDateString('pt-BR');
 
     const divergentEmps = [];
@@ -666,6 +1559,22 @@
       }
     });
 
+    employees.forEach(emp => {
+      for (let w = 0; w < numWeeks; w++) {
+        const temCustom = emp.custom && Object.keys(emp.custom).some(k => k.startsWith(w + '-')), temPadrao = emp.diaPadrao && Object.keys(emp.diaPadrao).some(k => !emp.weeks[w][Number(k)]);
+        if (!temCustom && !temPadrao) continue;
+        const tot = weekTotalOf(emp, w), alvo = stdNetMins * 5, ci2 = compInfo(emp, w);
+        if (tot !== alvo) divergentEmps.push(`<strong>${emp.name}</strong>, semana ${w + 1}: total <strong>${formatDuration(tot)}</strong> (meta ${formatDuration(alvo)}; ${tot > alvo ? '+' : '-'}${formatDuration(Math.abs(tot - alvo))}) — ajuste os horários para fechar a meta ou pague horas extras.`);
+      }
+    });
+    employees.forEach(emp => {
+      const seq = maxSeqTrabalho(emp, numWeeks);
+      if (seq > 6) divergentEmps.push(`<strong>${emp.name}</strong>: ${seq} dias de trabalho seguidos no período (o máximo é 6, com descanso semanal de 24h consecutivas) — reveja as folgas entre as semanas.`);
+      for (let w = 0; w < numWeeks; w++) {
+        const nf = emp.weeks[w].filter(Boolean).length;
+        if (nf !== 2) divergentEmps.push(`<strong>${emp.name}</strong>, semana ${w + 1}: ${nf} folga(s); a escala 5×2 exige exatamente 2.`);
+      }
+    });
     const alertBox = document.getElementById('divergenceAlert');
     const alertList = document.getElementById('divergenceList');
     document.getElementById('alertStdLabel').textContent = formatDuration(stdNetMins);
@@ -702,6 +1611,7 @@
           const empNet = calcNetMinutes(emp.start, emp.end, emp.breakMins);
           const isDivergent = empNet !== stdNetMins;
           let weekEmpMins = 0;
+          const ci = compInfo(emp, w);
           let cellsHtml = '';
 
           for (let d = 0; d < 7; d++) {
@@ -713,21 +1623,26 @@
                     ondragover="handleDragOver(event, '${emp.id}', ${w})"
                     ondragleave="handleDragLeave(event)"
                     ondrop="handleDrop(event, '${emp.id}', ${w}, ${d})"
-                    title="Arraste para trocar o dia de folga entre Segunda e Domingo">
+                    onclick="openTroca('${emp.id}', ${w}, ${d})"
+                    title="Clique para trabalhar neste dia e escolher outra folga · arraste para trocar de lugar">
                   <span>FOLGA</span>
+                  ${(d < 5 && !emp.weeks[w][6]) ? '<span class="tag-comp">compensa domingo</span>' : ''}
                 </td>`;
             } else {
-              weekEmpMins += empNet;
-              dayTotalsMins[d] += empNet;
+              const di = dayInfo(emp, w, d);
+              const divDay = di.net !== stdNetMins;
+              weekEmpMins += di.net;
+              dayTotalsMins[d] += di.net;
               cellsHtml += `
-                <td class="shift-cell cell-work ${isDivergent ? 'divergent' : ''}" draggable="true"
+                <td class="shift-cell cell-work ${divDay ? 'divergent' : ''}" draggable="true" onclick="openDayModal('${emp.id}', ${w}, ${d})"
                     ondragstart="handleDragStart(event, '${emp.id}', ${w}, ${d})"
                     ondragover="handleDragOver(event, '${emp.id}', ${w})"
                     ondragleave="handleDragLeave(event)"
                     ondrop="handleDrop(event, '${emp.id}', ${w}, ${d})"
-                    title="Arraste para mover este turno ou trocar com a folga">
-                  <span class="hours-tag">${emp.start} - ${emp.end}</span>
-                  <span class="net-tag">${formatDuration(empNet)} líq. ${isDivergent ? '⚠️' : ''}</span>
+                    title="Clique para editar o horário · arraste para trocar com a folga">
+                  <span class="hours-tag">${di.start} - ${di.end}</span>
+                  <span class="net-tag">${formatDuration(di.net)} líq. ${divDay ? '⚠️' : ''}</span>
+                  ${di.custom ? '<span class="edit-mark">✎ ajustado</span>' : di.fixo ? '<span class="edit-mark" style="color:#0369a1">📌 fixo ' + (d < 5 ? 'toda ' : 'todo ') + DAYS_PT[d].toLowerCase() + '</span>' : ''}
                 </td>`;
             }
           }
@@ -743,7 +1658,11 @@
                   </span>
                 </div>
                 <div class="emp-meta">Turno: ${emp.start} às ${emp.end} (Int. ${emp.breakMins}m)</div>
+                ${emp.diaPadrao && Object.keys(emp.diaPadrao).length ? `<div class="badge-we" style="background:#e0f2fe;color:#075985;border-color:#7dd3fc">📌 Horários fixos: ${textoPadrao(emp.diaPadrao)}</div>` : ''}
+                ${textoCompens(emp, w) ? `<div class="badge-we">📅 ${textoCompens(emp, w)}</div>` : ''}
+                <div class="no-print"><button class="btn-fixa" onclick="openFolgaModal('${emp.id}')">🔁 Folgas fixas / trocar dias</button></div>
                 ${isDivergent ? `<div class="badge-alert">⚠️ Carga divergente: ${formatDuration(empNet)}/dia</div>` : ''}
+                ${ci.ok ? `<div class="no-print"><button class="btn-comp" onclick="abrirAcordo('${emp.id}', ${w})">📝 Gerar acordo de compensação</button><div class="comp-hint" style="${ci.bate ? '' : 'color:#b91c1c'}">${ci.bate ? 'Semana fecha em ' + formatDuration(ci.tot) + ' (horários diferentes entre os dias)' : '⚠️ Soma ' + formatDuration(ci.tot) + ' (meta ' + formatDuration(ci.alvo) + ')'}</div></div>` : ''}
               </td>
               ${cellsHtml}
               <td class="total-col">${formatDuration(weekEmpMins)}</td>
@@ -751,14 +1670,12 @@
         });
       }
 
-      const grandTotalWeek = dayTotalsMins.reduce((a, b) => a + b, 0);
-      const footerCells = dayTotalsMins.map(m => `<td>${formatDuration(m)}</td>`).join('');
 
       container.innerHTML += `
         <div class="week-block">
           <div class="week-header">
             <h3>📅 Semana ${w + 1} — ${formatDateBR(weekStart)} a ${formatDateBR(weekEnd)}</h3>
-            <span class="drag-hint no-print">↔️ Arraste "FOLGA" ou turno entre Segunda e Domingo para ajustar</span>
+            <span class="drag-hint no-print">↔️ Arraste a FOLGA ou clique nela para trocar o dia · clique no horário para editar</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -770,13 +1687,6 @@
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
-              <tfoot>
-                <tr>
-                  <td style="text-align:left; padding-left:12px;">TOTAL HORAS / DIA</td>
-                  ${footerCells}
-                  <td style="background:#dbeafe; color:#1e3a8a;">${formatDuration(grandTotalWeek)}</td>
-                </tr>
-              </tfoot>
             </table>
           </div>
         </div>`;
@@ -792,6 +1702,8 @@
         stdStart: document.getElementById('stdStart').value,
         stdWork: document.getElementById('stdWork').value,
         stdBreak: document.getElementById('stdBreak').value,
+        empresa: empresaDados,
+        cad: CAD,
         employees
       }));
     } catch (e) {}
@@ -809,6 +1721,8 @@
         if (data.stdWork) document.getElementById('stdWork').value = data.stdWork;
         if (data.stdBreak !== undefined) document.getElementById('stdBreak').value = data.stdBreak;
         if (Array.isArray(data.employees)) employees = data.employees;
+        if (data.empresa) empresaDados = data.empresa;
+        if (data.cad && Array.isArray(data.cad.empresas)) CAD = Object.assign({ empresas: [], funcionarios: [], ativa: null }, data.cad);
       }
     } catch (e) {}
   }
