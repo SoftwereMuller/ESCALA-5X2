@@ -1919,6 +1919,45 @@ ${cl.join('\n')}
     }
 
     var LS_KEY = 'muller_licenca_escala5x2';
+    var MULLER_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzMKW3Fv3Ksfxux7nwG_YYj3mc5GfbcyfTeepfBFOmegb5oKltH_7uwRgGOs6gi9PkXEA/exec';
+    // Avisa a planilha de controle (so CNPJ/CPF, evento e a chave).
+    // Nunca trava o programa nem mostra erro para a empresa.
+    function mullerSendEvent(evento, doc, key) {
+      try {
+        if (!MULLER_WEBAPP_URL || !doc || !key) return;
+        fetch(MULLER_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ doc: doc, key: key, event: evento })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    function mullerLicencaSalva() {
+      try {
+        var s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+        if (s && s.cnpj && s.key && mullerCheckLicense(s.cnpj, s.key).ok) return s;
+      } catch (e) {}
+      return null;
+    }
+    // Conta escala gerada quando clica em PDF, Word ou Imprimir.
+    document.addEventListener('click', function (ev) {
+      try {
+        var el = ev.target;
+        while (el && el !== document.body &&
+               !/^(BUTTON|A|INPUT)$/.test(el.tagName || '')) el = el.parentElement;
+        if (!el || el === document.body) return;
+        var texto = String(el.innerText || el.textContent || el.value || '').toLowerCase();
+        var evento = texto.indexOf('pdf') >= 0 ? 'escala_pdf'
+          : texto.indexOf('word') >= 0 ? 'escala_word'
+          : texto.indexOf('imprimir') >= 0 ? 'imprimir' : null;
+        if (!evento) return;
+        var lic = mullerLicencaSalva();
+        if (lic) mullerSendEvent(evento, lic.cnpj, lic.key);
+      } catch (e) {}
+    }, true);
+
     var overlay = document.getElementById('mullerLicenseOverlay');
     var bar = document.getElementById('mullerLicenseBar');
     function showBar(lic) {
@@ -1943,7 +1982,17 @@ ${cl.join('\n')}
     try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) {}
     if (saved && saved.cnpj && saved.key) {
       var res = mullerCheckLicense(saved.cnpj, saved.key);
-      if (res.ok) { unlock(res); return; }
+      if (res.ok) {
+        unlock(res);
+        try {
+          var hoje = mullerToday();
+          if (MULLER_WEBAPP_URL && localStorage.getItem('muller_acesso_reportado') !== hoje) {
+            localStorage.setItem('muller_acesso_reportado', hoje);
+            mullerSendEvent('acesso', saved.cnpj, saved.key);
+          }
+        } catch (e) {}
+        return;
+      }
     }
     document.body.style.overflow = 'hidden';
     var cnpjInput = document.getElementById('licCnpj');
@@ -1966,8 +2015,10 @@ ${cl.join('\n')}
         errBox.style.display = 'block';
         return;
       }
-      localStorage.setItem(LS_KEY, JSON.stringify({ cnpj: res.cnpj, key: keyInput.value.trim().toUpperCase() }));
+      var chave = keyInput.value.trim().toUpperCase();
+      localStorage.setItem(LS_KEY, JSON.stringify({ cnpj: res.cnpj, key: chave }));
       unlock(res);
+      mullerSendEvent('ativacao', res.cnpj, chave);
     }
     document.getElementById('licActivate').addEventListener('click', tryActivate);
     keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryActivate(); });
